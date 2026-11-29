@@ -1,0 +1,695 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MPD Server Sizing Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400;600&display=swap">
+<style>
+/* Layout: two-pane workbench. Inputs on the left (sticky on desktop), results on the right; stacks on phones. Positium palette. */
+:root {
+  --bg: #F7F9FA;
+  --panel: #FFFFFF;
+  --tint: #F3FAFD;
+  --fg: #1A1A1A;
+  --muted: #5F6B73;
+  --line: #E2E6E9;
+  --line-strong: #C7CED3;
+  --brand: #29A3DE;
+  --brand-deep: #086999;
+  --brand-ink: #004666;
+  --on-brand: #FFFFFF;
+  --chip: #E6F7FF;
+  --ok: #2F7978;
+  --warn-bg: #FFF6D6;
+  --warn-fg: #6B5200;
+  --err: #C42A23;
+  --bar-a: #29A3DE;
+  --bar-b: #80D5FF;
+  --bar-c: #004666;
+  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1A22; --panel: #10242F; --tint: #12303F; --fg: #E8EEF2; --muted: #9AABB6;
+    --line: #1F3A49; --line-strong: #2E5266; --brand: #49BAF2; --brand-deep: #80D5FF; --brand-ink: #CCEFFF;
+    --on-brand: #002233; --chip: #123F55; --ok: #5FC0BE; --warn-bg: #3A3010; --warn-fg: #F5DA7A; --err: #FF7A73;
+    --bar-a: #49BAF2; --bar-b: #1F6F96; --bar-c: #CCEFFF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1A22; --panel: #10242F; --tint: #12303F; --fg: #E8EEF2; --muted: #9AABB6;
+  --line: #1F3A49; --line-strong: #2E5266; --brand: #49BAF2; --brand-deep: #80D5FF; --brand-ink: #CCEFFF;
+  --on-brand: #002233; --chip: #123F55; --ok: #5FC0BE; --warn-bg: #3A3010; --warn-fg: #F5DA7A; --err: #FF7A73;
+  --bar-a: #49BAF2; --bar-b: #1F6F96; --bar-c: #CCEFFF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; border-bottom: 2px solid var(--brand); margin-bottom: 24px; }
+header.top h1 { font-weight: 300; font-size: 34px; line-height: 1.1; margin: 0; color: var(--brand-deep); text-wrap: balance; }
+header.top p { margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--brand); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 12px; }
+.brand svg { width: 18px; height: 24px; }
+.grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+aside.inputs { position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 24px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+@media (max-width: 960px) { aside.inputs { position: static; max-height: none; } }
+@media (min-width: 640px) and (max-width: 960px) {
+  aside.inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  aside.inputs fieldset:nth-child(odd) { border-right: 1px solid var(--line); }
+  aside.inputs fieldset:last-child { grid-column: 1 / -1; border-right: 0; }
+}
+fieldset { border: 0; margin: 0; padding: 16px 18px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+fieldset:last-child { border-bottom: 0; }
+legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-deep); }
+label.f { display: grid; gap: 4px; font-size: 14px; }
+label.f > span.l { color: var(--muted); font-size: 13px; }
+.hint { font-size: 12px; color: var(--muted); }
+input[type=number], select { font: inherit; font-family: var(--font-mono); font-size: 14px; width: 100%; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel); color: var(--fg); }
+select { font-family: var(--font-body); }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 1px; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 2px 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; }
+.seg input { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+.seg input:checked + span { font-weight: 600; }
+.checks { display: grid; gap: 6px; }
+.check { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; font-size: 14px; }
+.check input { width: 16px; height: 16px; accent-color: var(--brand); margin: 0; }
+.check .pct { width: 84px; }
+.check small { grid-column: 2 / -1; color: var(--muted); font-size: 12px; margin-top: -4px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+details.assume summary { cursor: pointer; font-size: 13px; color: var(--brand-deep); font-weight: 600; }
+details.assume[open] summary { margin-bottom: 8px; }
+main.results { display: grid; gap: 20px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; min-width: 0; }
+.card h2 { font-weight: 300; font-size: 22px; margin: 0 0 4px; color: var(--brand-deep); }
+.card h2 + p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.card.summary { border: 2px solid var(--brand); background: var(--tint); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 12%, transparent); }
+.card.summary h2 { font-weight: 400; font-size: 26px; }
+.card.summary h2 + p { color: var(--fg); font-size: 15px; }
+.from-inputs { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 960px) { .from-inputs .arrow { transform: rotate(90deg); } }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.tile { background: var(--tint); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; }
+.tile .k { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+.tile .v { font-family: var(--font-mono); font-size: 24px; font-weight: 600; color: var(--brand-ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.tile .s { font-size: 12px; color: var(--muted); }
+.target { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
+.target label { font-size: 14px; font-weight: 600; }
+.target input[type=range] { flex: 1 1 200px; accent-color: var(--brand); }
+.target output { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--brand-ink); min-width: 7ch; text-align: right; }
+.tier { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--chip); color: var(--brand-ink); font-size: 12px; font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.n, th.n { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--line-strong); border-bottom: 0; }
+.role { font-weight: 600; }
+.zone { font-family: var(--font-mono); font-size: 11px; color: var(--muted); display: block; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin: 2px 4px 0 0; background: var(--chip); color: var(--brand-ink); }
+.tag.merged { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
+.tag.cloud { background: var(--ok); color: var(--on-brand); }
+.note { font-size: 13px; color: var(--muted); }
+.warns { display: grid; gap: 8px; }
+.warn { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 9px 12px; font-size: 14px; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 170px minmax(0, 1fr) 90px; gap: 10px; align-items: center; font-size: 13px; }
+@media (max-width: 560px) { .bar { grid-template-columns: 110px minmax(0, 1fr) 72px; } }
+.bar .track { height: 14px; background: var(--tint); border-radius: 3px; overflow: hidden; display: flex; }
+.bar .track i { display: block; height: 100%; }
+.bar .val { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; font-size: 14px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.src { font-size: 13px; color: var(--muted); }
+.src li { margin-bottom: 4px; }
+a { color: var(--brand-deep); }
+button.reset { font: inherit; font-size: 13px; background: none; border: 1px solid var(--line-strong); color: var(--fg); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button.reset:hover { border-color: var(--brand); }
+.hide { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { .bar .track i { transition: width .25s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>MPD Server Sizing Calculator</h1>
+      <p>Estimate the servers, cores, memory and storage needed to run a PySpark mobile phone data pipeline. This calculator is calibrated for the Eurostat Multi-MNO reference pipeline, the benchmark for MNO data processing for official statistics. Figures are planning estimates only; final data volumes and processing times may change.</p>
+    </div>
+    <button class="reset" id="reset" type="button">Reset to example</button>
+  </header>
+
+  <div class="grid">
+    <aside class="inputs" aria-label="Inputs">
+      <fieldset>
+        <legend>Data source</legend>
+        <label class="f"><span class="l">Subscriber volume (SIM cards in the operator's base)</span>
+          <input type="number" id="subs" min="0.01" step="0.1" value="10"><span class="hint">Millions. For several operators, enter the combined base.</span></label>
+        <div class="checks" role="group" aria-label="Record types">
+          <label class="check"><input type="checkbox" id="t_cdr" checked><span>CDR (calls, SMS)</span></label>
+          <label class="check"><input type="checkbox" id="t_ddr" checked><span>DDR / xDR (data sessions)</span></label>
+          <label class="check"><input type="checkbox" id="t_sig"><span>Signalling (network events)</span></label>
+          <label class="check" id="compWrap"><input type="checkbox" id="comp" checked><span>Signalling is event-compressed</span><small>Multi-MNO rule: keep every cell change, plus first and last event per 15 min when stationary.</small></label>
+        </div>
+        <label class="f"><span class="l">Records per subscriber per day (optional)</span>
+          <input type="number" id="rpd" min="0" step="1" placeholder="Leave blank to use typical values"><span class="hint" id="rpdHint"></span></label>
+        <label class="f"><span class="l">File format delivered to the pipeline</span>
+          <div class="seg" role="radiogroup" aria-label="File format">
+            <label><input type="radio" name="fmt" value="parquet" checked><span>Parquet</span></label>
+            <label><input type="radio" name="fmt" value="csv"><span>CSV</span></label>
+          </div></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Subscriber scope</legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="s_dom" checked><span>Domestic</span></label>
+          <label class="check"><input type="checkbox" id="s_in" checked><span>Inbound roamers (unique per month)</span><input class="pct" type="number" id="p_in" min="0" step="1" value="50" aria-label="Unique inbound roamers per month as percent of domestic devices"></label>
+          <label class="check"><input type="checkbox" id="s_out"><span>Outbound roamers</span><input class="pct" type="number" id="p_out" min="0" step="1" value="3" aria-label="Outbound devices as percent of domestic"></label>
+        </div>
+        <span class="hint">Inbound: different roamers seen over a month, as % of daily active domestic devices. Each stays about 7 days, so about a quarter of them are present on a given day. Outbound: roaming devices on a given day. Border countries run much higher: Luxembourg and Belgium had 40–80% inbound present on a given day.</span>
+        <label class="check"><input type="checkbox" id="smp"><span>Sample of the subscriber base</span><input class="pct" type="number" id="p_smp" min="0.1" max="100" step="1" value="5" aria-label="Sample size as percent of subscribers"></label>
+        <span class="hint">For piloting and methodology development: the operator delivers a random sample of subscribers (all their records), so volumes, servers and storage scale down to that share.</span>
+      </fieldset>
+
+      <fieldset>
+        <legend>Period and processing</legend>
+        <label class="f"><span class="l">Data period (months of data kept and processed)</span>
+          <input type="number" id="months" min="1" step="1" value="12"></label>
+        <label class="f"><span class="l">Processing mode</span>
+          <div class="seg" role="radiogroup" aria-label="Processing mode">
+            <label><input type="radio" name="mode" value="batch" checked><span>One-off batch</span></label>
+            <label><input type="radio" name="mode" value="regular"><span>Regular</span></label>
+          </div></label>
+        <div id="batchOpts" class="row2">
+          <label class="f"><span class="l">Target time per full run (days)</span><input type="number" id="turn" min="0.5" step="0.5" value="7"></label>
+          <label class="f"><span class="l">Full runs planned</span><input type="number" id="runs" min="1" step="1" value="3"></label>
+        </div>
+        <div id="regOpts" class="row2 hide">
+          <label class="f"><span class="l">Regularity</span>
+            <select id="cad"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="monthly">Monthly</option></select></label>
+          <label class="f"><span class="l">Processing window (h)</span><input type="number" id="win" min="1" step="1" value="24"></label>
+        </div>
+        <span class="hint" id="modeHint"></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hosting and layout</legend>
+        <label class="f"><span class="l">Hosting</span>
+          <div class="seg" role="radiogroup" aria-label="Hosting">
+            <label><input type="radio" name="host" value="onprem" checked><span>On-premises</span></label>
+            <label><input type="radio" name="host" value="cloud"><span>Cloud</span></label>
+          </div></label>
+        <label class="f"><span class="l">Compute layout</span>
+          <select id="layout"><option value="auto" selected>Automatic</option><option value="single">Single analysis server</option><option value="cluster">Spark cluster (primary + workers)</option></select></label>
+        <div class="row2">
+          <label class="f"><span class="l">Worker size</span>
+            <select id="nodeV"><option value="16">16 vCPU</option><option value="32" selected>32 vCPU</option><option value="64">64 vCPU</option></select></label>
+          <label class="f"><span class="l">Memory per vCPU</span>
+            <select id="mem"><option value="4">4 GB</option><option value="6">6 GB</option><option value="8" selected>8 GB</option></select></label>
+        </div>
+        <div class="checks" role="group" aria-label="Separate servers">
+          <span class="hint">Give these roles their own server (unchecked: merged into the analysis server or Spark primary):</span>
+          <label class="check"><input type="checkbox" id="sep_pseudo" checked><span>Pseudonymisation and ingestion</span></label>
+          <label class="check"><input type="checkbox" id="sep_store" checked><span id="storeLbl">Data storage server</span></label>
+          <label class="check"><input type="checkbox" id="sep_orch" checked><span>Orchestration and monitoring</span></label>
+          <label class="check"><input type="checkbox" id="inc_gw" checked><span>Include access gateway / results API</span></label>
+          <label class="check" id="gwSepWrap"><input type="checkbox" id="sep_gw" checked><span>Gateway on its own server</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <details class="assume">
+          <summary>Model assumptions (editable)</summary>
+          <div style="display:grid;gap:10px">
+            <div class="row2">
+              <label class="f"><span class="l">Intermediate data × input</span><input type="number" id="a_inter" min="0" step="0.5" value="3"></label>
+              <label class="f"><span class="l">Storage headroom ×</span><input type="number" id="a_head" min="1" step="0.05" value="1.3"></label>
+            </div>
+            <div class="row2">
+              <label class="f"><span class="l">Raw files kept on landing (days)</span><input type="number" id="a_land" min="1" step="1" value="7"></label>
+              <label class="f"><span class="l">CPU utilisation</span><input type="number" id="a_util" min="0.3" max="1" step="0.05" value="0.75"></label>
+            </div>
+            <label class="check"><input type="checkbox" id="a_arch"><span>Archive delivered raw files for the whole period</span></label>
+            <span class="hint">Intermediate data was measured at about 2× input in Positium runs and up to 6–10× in Multi-MNO testing. 3× is a middle value.</span>
+          </div>
+        </details>
+      </fieldset>
+    </aside>
+
+    <main class="results" aria-live="polite">
+      <section class="card summary">
+        <div class="from-inputs"><span class="arrow" aria-hidden="true">&larr;</span> Calculated from your inputs &middot; updates live</div>
+        <h2>Estimated requirements</h2>
+        <p><b>Based on:</b> <span id="sumLine"></span></p>
+        <div class="tiles" id="tiles"></div>
+        <div class="target"><label for="tgt" id="tgtLbl">Target time per full run</label><input type="range" id="tgt" min="0" max="1000" step="1"><output id="tgtVal" for="tgt"></output></div>
+        <div class="warns" id="warns" style="margin-top:14px"></div>
+      </section>
+
+      <section class="card">
+        <h2>Servers needed</h2>
+        <p>One row per machine or VM. Roles that are switched off in Hosting and layout are folded into the server that hosts them.</p>
+        <div class="tablewrap"><table id="servers"></table></div>
+        <p class="note" id="srvNote" style="margin:10px 0 0"></p>
+      </section>
+
+      <div class="two">
+        <section class="card">
+          <h2>Data volumes</h2>
+          <p>Per day and over the data period.</p>
+          <div class="tablewrap"><table id="vol"></table></div>
+        </section>
+        <section class="card">
+          <h2>Compute workload</h2>
+          <p>Total processing work by pipeline stage, in vCPU-hours (cores × hours). The last row shows how long a full run takes from start to finish on the servers proposed above.</p>
+          <dl class="kv" id="work"></dl>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Storage breakdown</h2>
+        <p>Usable capacity, before RAID overhead.</p>
+        <div class="bars" id="storeBars"></div>
+        <div class="legend" id="storeLegend"></div>
+      </section>
+
+      <section class="card" id="costCard">
+        <h2>Indicative cloud cost</h2>
+        <p>AWS on-demand list prices, Frankfurt (eu-central-1), checked 17 Oct 2026: $0.0575 per vCPU-hour (m6i), EMR surcharge 25%, S3 $0.0245 per GB-month. Excludes VAT, discounts and staff time.</p>
+        <div class="tablewrap"><table id="cost"></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Benchmarks</h2>
+        <p>Real pipeline runs: compute used to process one day of data through the daily stages, in vCPU-hours (cores &times; hours).</p>
+        <div class="tablewrap"><table id="calib"></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Method and sources</h2>
+        <ul class="src">
+          <li><b>Daily stages</b> (cleaning, network topology, daily permanence score, time segments, stays, present population): 80 vCPU-h per billion events + 20 vCPU-h per million daily devices + 2 vCPU-h fixed. CSV input adds 15% to event-driven stages for parsing.</li>
+          <li><b>Monthly stages</b> (monthly permanence score, tourism, migration): 80 vCPU-h per million daily devices per month. <b>Usual environment / home location</b>: 150 vCPU-h per million devices per run, with a memory peak of about 160 GB per million devices.</li>
+          <li><b>Records per active device per day</b> (typical): CDR 8, DDR 60, signalling 150 compressed or 600 uncompressed. Daily active share of SIMs: CDR 55%, DDR 70%, signalling 90%. Roamers generate about half the events of a domestic device, and only while they are in the country. Inbound roamers are entered as unique devices per month; with an average stay of 7 days, about 7/30 of them are present on a given day, which sets daily volumes and daily processing. Monthly stages and the usual environment step count all unique roamers of the month.</li>
+          <li><b>Record size</b> with unneeded fields removed: CSV 150 B (CDR), 130 B (DDR), 100 B (signalling). Parquet is about 12% of CSV (Positium runs: 13.6 B per signalling event).</li>
+          <li><b>Storage</b> = input × days, plus intermediate tables, outputs and headroom; RAID 6 with 24 TB drives; NVMe scratch for Spark shuffle.</li>
+          <li>Sources: Eurostat Multi-MNO <a href="https://cros.ec.europa.eu/book-page/report-testing" target="_blank" rel="noopener">D5.2 Report on Testing</a>, Table 6; GDF-MPD <i>Guidelines for Hosting MPD Processing Infrastructure</i> v1.1 (Sep 2026); Positium's experience in various countries.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const radio = (name) => document.querySelector('input[name="' + name + '"]:checked').value;
+
+  // Typical values per record type
+  const TYPES = {
+    cdr: { label: 'CDR', epd: 8, share: 0.55, csvB: 150 },
+    ddr: { label: 'DDR', epd: 60, share: 0.70, csvB: 130 },
+    sig: { label: 'Signalling', epd: 150, epdRaw: 600, share: 0.90, csvB: 100 }
+  };
+  const K = {
+    parquetRatio: 0.12, roamEvt: 0.5, tripDays: 7,
+    aEvt: 80, bDev: 20, fixDay: 2, csvPenalty: 1.15,
+    monthlyDev: 80, monthlyFix: 5, ueDev: 150, ueFix: 10, ueMemPerM: 160,
+    daysPerMonth: 30.4, priceVcpuH: 0.0575, emr: 1.25, s3GBm: 0.0245, driveTB: 24
+  };
+  const CADENCE = { daily: { days: 1, win: 3, perMonth: 30.4 }, weekly: { days: 7, win: 24, perMonth: 4.35 }, monthly: { days: 30.4, win: 48, perMonth: 1 } };
+  // Default batch target (days): 7 for more than 6 months of data, else about 1 day per month.
+  const batchTarget = (months) => months > 6 ? 7 : Math.max(1, Math.round(months));
+  // Target slider is logarithmic from 1 hour to 30 days.
+  const T_MIN = 1, T_MAX = 720;
+  const tgtPos = (h) => Math.round(1000 * Math.log(Math.min(T_MAX, Math.max(T_MIN, h)) / T_MIN) / Math.log(T_MAX / T_MIN));
+  const tgtHours = (v) => { const h = T_MIN * Math.pow(T_MAX / T_MIN, v / 1000); return h < 48 ? Math.max(1, Math.round(h)) : Math.round(h / 12) * 12; };
+
+  function read() {
+    const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) ? v : d; };
+    return {
+      smp: $('smp').checked ? Math.min(100, Math.max(0.1, num('p_smp', 5))) : null,
+      subs: Math.max(0, num('subs', 0)) * ($('smp').checked ? Math.min(100, Math.max(0.1, num('p_smp', 5))) / 100 : 1),
+      types: ['cdr', 'ddr', 'sig'].filter((t) => $('t_' + t).checked),
+      comp: $('comp').checked,
+      rpd: $('rpd').value === '' ? null : Math.max(0, num('rpd', 0)),
+      fmt: radio('fmt'),
+      dom: $('s_dom').checked, inb: $('s_in').checked, out: $('s_out').checked,
+      pIn: num('p_in', 0) / 100, pOut: num('p_out', 0) / 100,
+      months: Math.max(1, num('months', 1)),
+      mode: radio('mode'), turn: Math.max(12, num('turn', 7) * 24), runs: Math.max(1, Math.round(num('runs', 1))),
+      cad: $('cad').value, win: Math.max(1, num('win', 24)),
+      host: radio('host'), layout: $('layout').value,
+      nodeV: parseInt($('nodeV').value, 10), mem: parseInt($('mem').value, 10),
+      sepPseudo: $('sep_pseudo').checked, sepStore: $('sep_store').checked, sepOrch: $('sep_orch').checked,
+      incGw: $('inc_gw').checked, sepGw: $('sep_gw').checked,
+      inter: Math.max(0, num('a_inter', 3)), head: Math.max(1, num('a_head', 1.3)),
+      land: Math.max(1, num('a_land', 7)), arch: $('a_arch').checked, util: Math.min(1, Math.max(0.3, num('a_util', 0.75)))
+    };
+  }
+
+  // Pure sizing model. Devices in millions, events in millions per day.
+  function compute(p) {
+    const r = { warns: [] };
+    const types = p.types.length ? p.types : ['cdr'];
+    if (!p.types.length) r.warns.push('No record type selected; showing CDR.');
+    const share = Math.max(...types.map((t) => TYPES[t].share));
+    const epdTypical = types.reduce((s, t) => s + (t === 'sig' && !p.comp ? TYPES.sig.epdRaw : TYPES[t].epd), 0);
+    const csvB = types.reduce((s, t) => s + (t === 'sig' && !p.comp ? TYPES.sig.epdRaw : TYPES[t].epd) * TYPES[t].csvB, 0) / epdTypical;
+    const active = p.subs * share;
+    const epd = p.rpd != null ? p.rpd / share : epdTypical; // per active device
+    r.share = share; r.epd = epd; r.epdTypical = epdTypical; r.csvB = csvB;
+
+    r.dDom = p.dom ? active : 0;
+    r.dInMonth = p.inb ? active * p.pIn : 0; // unique inbound roamers per month
+    r.dIn = r.dInMonth * Math.min(1, K.tripDays / K.daysPerMonth); // present on a given day
+    r.dOut = p.out ? active * p.pOut : 0;
+    r.D = r.dDom + r.dIn + r.dOut;
+    r.Dm = r.dDom + r.dInMonth + r.dOut; // devices seen in a month, for monthly stages and usual environment
+    r.eDom = r.dDom * epd;
+    r.eIn = r.dIn * epd * K.roamEvt;
+    r.eOut = r.dOut * epd * K.roamEvt;
+    r.E = r.eDom + r.eIn + r.eOut;
+    if (r.D === 0) r.warns.push('No subscriber scope selected. Turn on domestic, inbound or outbound.');
+
+    const rawB = p.fmt === 'csv' ? csvB : csvB * K.parquetRatio;
+    const pqB = csvB * K.parquetRatio;
+    r.rawDayGB = r.E * 1e6 * rawB / 1e9;
+    r.pqDayGB = r.E * 1e6 * pqB / 1e9;
+    r.days = p.months * K.daysPerMonth;
+
+    // Workload, vCPU-hours
+    const fmtF = p.fmt === 'csv' ? K.csvPenalty : 1;
+    r.dailyVh = K.aEvt * (r.E / 1000) * fmtF + K.bDev * r.D + K.fixDay;
+    r.monthlyVh = K.monthlyDev * r.Dm + K.monthlyFix;
+    r.ueVh = K.ueDev * r.Dm + K.ueFix;
+    r.fullVh = r.dailyVh * r.days + (r.monthlyVh + r.ueVh) * p.months;
+    r.ueMemGB = Math.max(64, K.ueMemPerM * r.Dm);
+
+    let reqV;
+    if (p.mode === 'batch') {
+      reqV = r.fullVh / (p.turn * p.util);
+      r.cycleLabel = 'full run';
+    } else {
+      const c = CADENCE[p.cad];
+      r.cycleVh = r.dailyVh * c.days + (p.cad === 'monthly' ? r.monthlyVh + r.ueVh : 0);
+      const reqCycle = r.cycleVh / (p.win * p.util);
+      const reqMonthly = p.cad === 'monthly' ? 0 : (r.monthlyVh + r.ueVh) / (48 * p.util);
+      reqV = Math.max(reqCycle, reqMonthly);
+      r.cycleLabel = p.cad + ' run';
+    }
+    r.reqV = Math.max(8, reqV);
+    const reqRam = r.reqV * p.mem;
+
+    // Choose layout
+    const singleSizes = [16, 24, 32, 48, 64, 96, 128];
+    const fitsSingle = r.reqV <= 64 && r.ueMemGB <= 512;
+    r.single = p.layout === 'single' || (p.layout === 'auto' && fitsSingle);
+    if (p.layout === 'single' && !fitsSingle) r.warns.push('The workload is large for one server. Expect long runtimes or switch to a Spark cluster.');
+
+    const primV = r.D > 5 ? 16 : 8;
+    const primR = r.D > 5 ? 64 : 32;
+    if (r.single) {
+      const cores = singleSizes.find((c) => c >= r.reqV) || 128;
+      r.compV = cores;
+      r.compRam = roundRam(Math.max(cores * p.mem, r.ueMemGB));
+      r.workers = 0;
+    } else {
+      const nodeRam = p.nodeV * p.mem;
+      let n = Math.max(2, Math.ceil(r.reqV / p.nodeV));
+      r.ueScaleNodes = Math.ceil(r.ueMemGB / nodeRam);
+      if (p.host === 'onprem') n = Math.max(n, r.ueScaleNodes);
+      r.workers = n;
+      r.nodeRam = nodeRam;
+      r.compV = n * p.nodeV;
+      r.compRam = n * nodeRam;
+      r.primV = primV; r.primR = primR;
+    }
+    // Runtimes with the chosen compute
+    const effV = r.compV * p.util;
+    r.runFullH = r.fullVh / effV;
+    r.runCycleH = p.mode === 'regular' ? r.cycleVh / effV : null;
+    r.ueH = r.ueVh / Math.max(1, (p.host === 'cloud' && !r.single ? Math.max(r.compV, r.ueScaleNodes * p.nodeV) : r.compV) * p.util);
+
+    // Storage, TB
+    r.stInput = r.pqDayGB * r.days / 1000;
+    r.stInter = r.stInput * p.inter;
+    r.stOut = r.stInput * 0.05 + 0.5;
+    r.stArch = p.arch ? r.rawDayGB * r.days / 1000 : 0;
+    r.stHead = (r.stInput + r.stInter + r.stOut + r.stArch) * (p.head - 1);
+    r.stUsable = r.stInput + r.stInter + r.stOut + r.stArch + r.stHead;
+    r.landTB = Math.max(1, r.rawDayGB * p.land / 1000 * 1.2);
+    const monthPq = r.pqDayGB * K.daysPerMonth / 1000;
+    r.scratchTB = Math.max(r.single ? 2 : 0.25 * r.workers, monthPq * 1.5);
+    r.drives = Math.ceil(r.stUsable / K.driveTB) + 2;
+
+    // Size tier
+    r.tier = p.subs < 10 ? 'Small (under 10M)' : p.subs <= 40 ? 'Medium (10–40M)' : 'Large (over 40M)';
+
+    // Warnings
+    if (r.E / Math.max(r.D, 1e-9) > 400 && types.includes('sig')) r.warns.push('Over 400 records per device per day suggests uncompressed signalling. Multi-MNO MNO 5 (Estonia) took 6.3 h per day of data for this reason. Agree on event compression with the operator first.');
+    if (p.mode === 'regular' && r.runCycleH > p.win) r.warns.push('Each ' + p.cad + ' run takes longer than the processing window.');
+    if (!p.sepPseudo) r.warns.push('Pseudonymisation is merged into the analysis environment. Use a separate operator-controlled server so the analysts never see raw identifiers.');
+    if (p.host === 'cloud') r.warns.push('Cloud hosting of subscriber-level data needs explicit legal clearance and usually an in-country region.');
+    if (p.mode === 'batch' && r.runFullH > p.turn * 1.05) r.warns.push('With the chosen node sizes a full run takes ' + fmtH(r.runFullH) + ', longer than the ' + fmtH(p.turn) + ' target.');
+    if (p.fmt === 'csv' && r.stInput > 5) r.warns.push('Convert CSV to Parquet on ingestion; the pipeline then keeps about 8× less data.');
+
+    // Servers
+    r.servers = buildServers(p, r);
+    // Cost (cloud)
+    r.cost = cloudCost(p, r);
+    return r;
+  }
+
+  function roundRam(gb) { const s = [32, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048, 3072]; return s.find((x) => x >= gb) || Math.ceil(gb / 512) * 512; }
+
+  function buildServers(p, r) {
+    const cloud = p.host === 'cloud';
+    const S = [];
+    const host = { role: r.single ? 'Analysis server' : 'Spark primary node', zone: 'Zone 3', count: 1,
+      v: r.single ? r.compV : r.primV, ram: r.single ? r.compRam : r.primR,
+      disk: r.single ? fmtTB(r.scratchTB) + ' NVMe scratch + 2 × 1 TB SSD (OS)' : '2 × 1 TB SSD (OS)',
+      tags: [], notes: r.single ? 'Runs Spark in local mode; ' + (r.compV <= 48 ? '1 socket' : '2 sockets') + ', 2U.' : 'Job scheduling and the Spark driver.' };
+
+    if (p.sepPseudo) {
+      S.push({ role: 'Pseudonymisation & ingestion', zone: 'Zone 2 · operator', count: 1, v: r.E > 500 ? 16 : 8, ram: r.E > 500 ? 64 : 32,
+        disk: fmtTB(r.landTB) + ' landing (' + p.land + ' days of raw files)', tags: [], notes: 'Operator-run, holds the hashing key. ' + (p.fmt === 'csv' ? 'Converts CSV to Parquet. ' : '') + '1U or VM.' });
+    } else {
+      host.v += 4; host.ram += 16; host.tags.push('pseudonymisation'); host.disk += ' + ' + fmtTB(r.landTB) + ' landing';
+    }
+    S.push(host);
+    if (!r.single) {
+      S.push({ role: 'Spark worker nodes', zone: 'Zone 3', count: r.workers, v: p.nodeV, ram: r.nodeRam,
+        disk: fmtTB(r.scratchTB / r.workers) + ' NVMe scratch each', tags: [],
+        notes: cloud ? 'Start per run, terminate after. Scale to ' + r.ueScaleNodes + ' nodes for the usual environment step if needed.' : (r.ueScaleNodes >= r.workers && r.ueScaleNodes > Math.ceil(r.reqV / p.nodeV) ? 'Count set by usual-environment memory peak.' : 'Count set by the processing time target.') });
+    }
+    if (cloud) {
+      S.push({ role: 'Object storage', zone: 'Zone 3', count: 0, v: 0, ram: 0, disk: fmtTB(r.stUsable) + ' (S3 / GCS)', tags: ['managed service'], notes: 'No server to run. Encrypt at rest; in-country region.' });
+    } else if (p.sepStore) {
+      S.push({ role: 'Storage server', zone: 'Zone 3', count: 1, v: 16, ram: 64,
+        disk: fmtTB(r.stUsable) + ' usable, RAID 6 (≈ ' + r.drives + ' × ' + K.driveTB + ' TB)', tags: [], notes: r.stUsable > 240 ? '4U or 2U plus drive enclosure.' : '2U, 12 bays. NFS or HDFS to workers.' });
+    } else {
+      const target = r.single ? host : S.find((s) => s.role === 'Spark worker nodes');
+      if (r.single) { host.disk += ' + ' + fmtTB(r.stUsable) + ' RAID 6 data'; host.tags.push('data storage'); }
+      else { target.disk += ' + ' + fmtTB(r.stUsable / r.workers) + ' HDFS each (×3 replicas: ' + fmtTB(r.stUsable * 3 / r.workers) + ')'; target.tags.push('data storage (HDFS)'); }
+    }
+    if (p.sepOrch) {
+      S.push({ role: 'Orchestration & monitoring', zone: 'Zone 3', count: 1, v: 4, ram: 16, disk: '200 GB', tags: [], notes: 'Airflow, Spark History Server, Prometheus/Grafana. Always on' + (cloud ? ' (m6i.large-class VM).' : '.') });
+    } else { host.v += 2; host.ram += 8; host.tags.push('orchestration'); }
+    if (p.incGw) {
+      if (p.sepGw) S.push({ role: 'Access gateway / results API', zone: 'Zone 4', count: 1, v: 4, ram: 16, disk: '1 TB (aggregated outputs)', tags: [], notes: 'Remote analyst access and API for outputs that passed disclosure control.' });
+      else { host.v += 2; host.ram += 8; host.tags.push('gateway'); }
+    }
+    return S;
+  }
+
+  function cloudCost(p, r) {
+    if (p.host !== 'cloud') return null;
+    const clusterV = r.single ? r.compV : r.compV + r.primV;
+    const perH = clusterV * K.priceVcpuH;
+    const out = [];
+    const orchM = 4 * K.priceVcpuH * 730 / 2; // m6i.large-class (2 vCPU) always on
+    const s3M = r.stUsable * 1000 * K.s3GBm;
+    if (p.mode === 'batch') {
+      const h = r.runFullH * p.runs;
+      out.push(['Compute, ' + p.runs + ' full runs × ' + fmtH(r.runFullH), perH * h, perH * h * K.emr]);
+      out.push(['Object storage, ' + fmtTB(r.stUsable) + ' for ' + p.months + ' mo', s3M * p.months, s3M * p.months]);
+      out.push(['Orchestration VM, ' + p.months + ' mo', orchM * p.months, orchM * p.months]);
+      out.total = out.reduce((s, x) => [0, s[1] + x[1], s[2] + x[2]], [0, 0, 0]);
+      out.unit = 'project';
+    } else {
+      const c = CADENCE[p.cad];
+      const h = r.runCycleH * c.perMonth + (p.cad === 'monthly' ? 0 : r.ueH + (r.monthlyVh / (r.compV * p.util)));
+      out.push(['Compute, transient cluster (' + fmtH(h) + ' per month)', perH * h, perH * h * K.emr]);
+      out.push(['Object storage, ' + fmtTB(r.stUsable), s3M, s3M]);
+      out.push(['Orchestration VM', orchM, orchM]);
+      out.total = out.reduce((s, x) => [0, s[1] + x[1], s[2] + x[2]], [0, 0, 0]);
+      out.unit = 'month';
+      out.alwaysOn = perH * 730;
+    }
+    return out;
+  }
+
+  // Formatting
+  function fmtN(x, d) { if (!isFinite(x)) return '–'; return x.toLocaleString('en-US', { maximumFractionDigits: d == null ? (Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 10 ? 1 : 2) : d, minimumFractionDigits: 0 }); }
+  function fmtM(m) { return m >= 1000 ? fmtN(m / 1000, 2) + ' B' : m >= 1 ? fmtN(m) + ' M' : fmtN(m * 1000) + ' K'; }
+  function fmtGB(gb) { return gb >= 1000 ? fmtN(gb / 1000) + ' TB' : gb >= 1 ? fmtN(gb) + ' GB' : fmtN(gb * 1000) + ' MB'; }
+  function fmtTB(tb) { return tb >= 1 ? fmtN(tb, tb >= 10 ? 0 : 1) + ' TB' : fmtN(tb * 1000, 0) + ' GB'; }
+  function fmtH(h) { if (h < 1) return Math.max(1, Math.round(h * 60)) + ' min'; if (h < 48) return fmtN(h, 1) + ' h'; return fmtN(h / 24, 1) + ' days'; }
+  function money(x) { return '$' + (x >= 100 ? Math.round(x / 10) * 10 : Math.round(x)).toLocaleString('en-US'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  function render() {
+    const p = read();
+    const r = compute(p);
+    // visibility
+    $('compWrap').classList.toggle('hide', !p.types.includes('sig'));
+    $('batchOpts').classList.toggle('hide', p.mode !== 'batch');
+    $('regOpts').classList.toggle('hide', p.mode !== 'regular');
+    $('gwSepWrap').classList.toggle('hide', !p.incGw);
+    $('storeLbl').textContent = p.host === 'cloud' ? 'Data storage server (cloud uses object storage)' : 'Data storage server';
+    $('sep_store').disabled = p.host === 'cloud';
+    $('costCard').classList.toggle('hide', p.host !== 'cloud');
+    $('rpdHint').textContent = 'Typical for the selected types: about ' + fmtN(r.epdTypical * r.share, 0) + ' per subscriber (' + fmtN(r.epdTypical, 0) + ' per active device).';
+    $('modeHint').textContent = p.mode === 'batch'
+      ? 'Batch processes the whole period at once. Plan for development, calibration and final runs.'
+      : 'Regular runs process new data each cycle; monthly stages run once a month in a 48 h window. The data period sets how much history is kept.';
+
+    const totalV = r.servers.reduce((s, x) => s + x.v * x.count, 0);
+    const totalR = r.servers.reduce((s, x) => s + x.ram * x.count, 0);
+    const nSrv = r.servers.reduce((s, x) => s + x.count, 0);
+
+    $('sumLine').innerHTML = '<span class="tier">' + esc(r.tier) + '</span> &nbsp;' + (p.smp ? fmtN(p.smp, 0) + '% subscriber sample, ' : '') + fmtM(r.D) + ' daily devices, ' + fmtM(r.E) + ' records per day, ' + p.months + ' months, ' + (p.mode === 'batch' ? 'one-off batch' : p.cad + ' processing') + ', ' + (p.host === 'cloud' ? 'cloud' : 'on-premises') + '.';
+    const runTile = p.mode === 'batch'
+      ? ['Time per full run', fmtH(r.runFullH), 'target ' + fmtH(p.turn)]
+      : ['Time per ' + p.cad + ' run', fmtH(r.runCycleH), 'window ' + p.win + ' h'];
+    const tiles = [
+      ['Servers / VMs', String(nSrv), r.single ? 'single analysis server' : '1 primary + ' + r.workers + ' workers' + (p.host === 'cloud' ? ' (transient)' : '')],
+      ['Total vCPU', fmtN(totalV, 0), 'compute ' + fmtN(r.compV, 0) + ' (needed ' + fmtN(r.reqV, 0) + ')'],
+      ['Total RAM', fmtN(totalR, 0) + ' GB', 'UE peak ≈ ' + fmtN(r.ueMemGB, 0) + ' GB'],
+      ['Usable storage', fmtTB(r.stUsable), p.host === 'cloud' ? 'object storage' : 'RAID 6, ≈ ' + r.drives + ' × 24 TB drives'],
+      runTile
+    ];
+    const tgtH = p.mode === 'batch' ? p.turn : p.win;
+    if (document.activeElement !== $('tgt')) $('tgt').value = tgtPos(tgtH);
+    $('tgtLbl').textContent = p.mode === 'batch' ? 'Target time per full run' : 'Target time per ' + p.cad + ' run';
+    $('tgtVal').textContent = fmtH(tgtH);
+    $('tiles').innerHTML = tiles.map((t) => '<div class="tile"><span class="k">' + esc(t[0]) + '</span><span class="v">' + esc(t[1]) + '</span><span class="s">' + esc(t[2]) + '</span></div>').join('');
+    $('warns').innerHTML = r.warns.map((w) => '<div class="warn">' + esc(w) + '</div>').join('');
+
+    // Servers table
+    let h = '<thead><tr><th>Role</th><th class="n">Qty</th><th class="n">vCPU</th><th class="n">RAM</th><th>Disk</th><th>Notes</th></tr></thead><tbody>';
+    r.servers.forEach((s) => {
+      h += '<tr><td><span class="role">' + esc(s.role) + '</span><span class="zone">' + esc(s.zone) + '</span>' +
+        s.tags.map((t) => '<span class="tag ' + (t === 'managed service' ? 'cloud' : 'merged') + '">' + (t === 'managed service' ? '' : '+ ') + esc(t) + '</span>').join('') + '</td>' +
+        '<td class="n">' + (s.count || '–') + '</td><td class="n">' + (s.v ? s.v : '–') + '</td><td class="n">' + (s.ram ? fmtN(s.ram, 0) + ' GB' : '–') + '</td>' +
+        '<td>' + esc(s.disk) + '</td><td class="note">' + esc(s.notes) + '</td></tr>';
+    });
+    h += '<tr class="total"><td>Total</td><td class="n">' + nSrv + '</td><td class="n">' + fmtN(totalV, 0) + '</td><td class="n">' + fmtN(totalR, 0) + ' GB</td><td>' + fmtTB(r.stUsable) + ' data</td><td></td></tr></tbody>';
+    $('servers').innerHTML = h;
+    $('srvNote').textContent = p.host === 'cloud'
+      ? 'Cloud: workers are started for each run and terminated after. vCPU here means a cloud vCPU (one hyperthread).'
+      : 'On-premises: a physical core with hyperthreading gives two vCPU, so a 32 vCPU worker is a 16-core host or VM. Prioritise storage, then memory, then CPU speed.';
+
+    // Volumes
+    const rows = [];
+    if (p.dom) rows.push(['Domestic', r.dDom, r.eDom]);
+    if (p.inb) rows.push(['Inbound roamers', r.dIn, r.eIn]);
+    if (p.out) rows.push(['Outbound roamers', r.dOut, r.eOut]);
+    let v = '<thead><tr><th>Scope</th><th class="n">Devices / day</th><th class="n">Records / day</th></tr></thead><tbody>';
+    rows.forEach((x) => { v += '<tr><td>' + x[0] + '</td><td class="n">' + fmtM(x[1]) + '</td><td class="n">' + fmtM(x[2]) + '</td></tr>'; });
+    v += '<tr class="total"><td>Total</td><td class="n">' + fmtM(r.D) + '</td><td class="n">' + fmtM(r.E) + '</td></tr></tbody>';
+    v += '<tbody><tr><td colspan="2">Daily file size as delivered (' + p.fmt.toUpperCase() + ')</td><td class="n">' + fmtGB(r.rawDayGB) + '</td></tr>' +
+      '<tr><td colspan="2">Daily size in Parquet</td><td class="n">' + fmtGB(r.pqDayGB) + '</td></tr>' +
+      '<tr><td colspan="2">Whole period in Parquet (' + fmtN(r.days, 0) + ' days)</td><td class="n">' + fmtGB(r.pqDayGB * r.days) + '</td></tr>' +
+      '<tr><td colspan="2">Records per device per day</td><td class="n">' + fmtN(r.E / Math.max(r.D, 1e-9), 0) + '</td></tr></tbody>';
+    $('vol').innerHTML = v;
+
+    // Work
+    const w = [
+      ['Daily stages, per day of data', fmtN(r.dailyVh) + ' vCPU-h'],
+      ['Monthly stages incl. usual environment / home, per month', fmtN(r.monthlyVh + r.ueVh) + ' vCPU-h'],
+      ['Whole period, one full run', fmtN(r.fullVh) + ' vCPU-h']
+    ];
+    if (p.mode === 'regular') w.push(['Per ' + p.cad + ' cycle', fmtN(r.cycleVh) + ' vCPU-h']);
+    w.push(['Full history ' + (p.mode === 'regular' ? 'backfill' : 'run') + ': time to finish on the proposed servers', fmtH(r.runFullH)]);
+    $('work').innerHTML = w.map((x) => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('');
+
+    // Storage bars
+    const parts = [['Pipeline input (Parquet)', r.stInput, 'var(--bar-c)'], ['Intermediate tables', r.stInter, 'var(--bar-a)'], ['Outputs', r.stOut, 'var(--bar-b)'], ['Raw archive', r.stArch, 'var(--muted)'], ['Headroom', r.stHead, 'var(--line-strong)']];
+    const max = r.stUsable || 1;
+    let b = '<div class="bar"><span>Analysis storage</span><span class="track">' + parts.map((x) => '<i style="width:' + (x[1] / max * 100).toFixed(2) + '%;background:' + x[2] + '" title="' + x[0] + ': ' + fmtTB(x[1]) + '"></i>').join('') + '</span><span class="val">' + fmtTB(r.stUsable) + '</span></div>';
+    const scale = Math.max(r.stUsable, r.landTB, r.scratchTB);
+    b = b.replace('Analysis storage', 'Analysis data');
+    b += '<div class="bar"><span>Landing (raw files)</span><span class="track"><i style="width:' + (r.landTB / scale * 100).toFixed(2) + '%;background:var(--bar-b)"></i></span><span class="val">' + fmtTB(r.landTB) + '</span></div>';
+    b += '<div class="bar"><span>NVMe scratch (Spark)</span><span class="track"><i style="width:' + (r.scratchTB / scale * 100).toFixed(2) + '%;background:var(--bar-a)"></i></span><span class="val">' + fmtTB(r.scratchTB) + '</span></div>';
+    $('storeBars').innerHTML = b;
+    $('storeLegend').innerHTML = parts.filter((x) => x[1] > 0).map((x) => '<span><b style="background:' + x[2] + '"></b>' + x[0] + ' ' + fmtTB(x[1]) + '</span>').join('');
+
+    // Cost
+    if (r.cost) {
+      let c = '<thead><tr><th>Item (per ' + r.cost.unit + ')</th><th class="n">Self-managed VMs</th><th class="n">EMR / Dataproc</th></tr></thead><tbody>';
+      r.cost.forEach((x) => { c += '<tr><td>' + esc(x[0]) + '</td><td class="n">' + money(x[1]) + '</td><td class="n">' + money(x[2]) + '</td></tr>'; });
+      c += '<tr class="total"><td>Total per ' + r.cost.unit + '</td><td class="n">' + money(r.cost.total[1]) + '</td><td class="n">' + money(r.cost.total[2]) + '</td></tr></tbody>';
+      if (r.cost.alwaysOn) c += '<tbody><tr><td>For comparison: same cluster always on</td><td class="n">' + money(r.cost.alwaysOn) + '</td><td class="n">' + money(r.cost.alwaysOn * K.emr) + '</td></tr></tbody>';
+      $('cost').innerHTML = c;
+    }
+  }
+
+  // Benchmarks: [name, infra, devices M, events M, cluster vCPU, daily min]
+  const BENCH = [
+    ['MNO 1 Luxembourg', 'On-prem VMs', 0.65, 95, 38, 31],
+    ['MNO 2 Italy / Lazio', 'GCP Dataproc', 0.158, 52, 96, 40],
+    ['MNO 3 Spain', 'AWS EMR', 12.78, 1507, 260, 86],
+    ['MNO 4 Belgium', 'GCP Dataproc', 6.11, 981, 136, 88],
+    ['MNO 5 Estonia', 'GCP, no compression', 0.56, 350, 20, 377]
+  ];
+  function renderCalib() {
+    let h = '<thead><tr><th>Benchmark</th><th>Infrastructure</th><th class="n">Devices</th><th class="n">Events / day</th><th class="n">vCPU-h / day</th></tr></thead><tbody>';
+    BENCH.forEach((b) => {
+      const meas = b[4] * b[5] / 60;
+      h += '<tr><td>' + b[0] + '</td><td>' + b[1] + '</td><td class="n">' + fmtM(b[2]) + '</td><td class="n">' + fmtM(b[3]) + '</td><td class="n">' + fmtN(meas, 0) + '</td></tr>';
+    });
+    h += '</tbody>';
+    $('calib').innerHTML = h;
+  }
+
+  const DEFAULTS = {};
+  document.querySelectorAll('aside input, aside select').forEach((el) => { DEFAULTS[el.id || el.name + ':' + el.value] = el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value; });
+  $('reset').addEventListener('click', () => {
+    document.querySelectorAll('aside input, aside select').forEach((el) => {
+      const k = el.id || el.name + ':' + el.value;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = DEFAULTS[k]; else el.value = DEFAULTS[k];
+    });
+    turnTouched = false;
+    render();
+  });
+  $('cad').addEventListener('change', () => { $('win').value = CADENCE[$('cad').value].win; });
+  let turnTouched = false;
+  $('turn').addEventListener('input', () => { turnTouched = true; });
+  $('months').addEventListener('input', () => {
+    const m = parseFloat($('months').value);
+    if (!turnTouched && isFinite(m) && m > 0) $('turn').value = batchTarget(m);
+  });
+  $('tgt').addEventListener('input', () => {
+    const h = tgtHours(parseFloat($('tgt').value));
+    if (radio('mode') === 'batch') { $('turn').value = +(h / 24).toFixed(2); turnTouched = true; } else $('win').value = h;
+    render();
+  });
+  document.querySelector('aside').addEventListener('input', render);
+  document.querySelector('aside').addEventListener('change', render);
+  window.mpdCompute = compute;
+  renderCalib();
+  render();
+})();
+</script>
+
+</body></html>
