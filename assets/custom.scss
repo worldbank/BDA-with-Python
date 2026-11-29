@@ -46,23 +46,61 @@ body.quarto-dark {
 }
 
 // ---------------------------------------------------------------- home: hero
+// Large logo on the left; title, subtitle, description and buttons on the right.
 .hero {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  column-gap: 1.25rem;
-  align-items: start;
-  font-size: 1.1rem;
-  padding: 1.25rem 0 0.5rem;
-  max-width: 52rem;
+  grid-template-columns: 180px minmax(0, 1fr);
+  column-gap: 2.25rem;
+  align-items: center;
+  padding: 1.75rem 0 1.25rem;
 
   > p:first-child {
-    grid-row: span 2;
-    margin: 0.2rem 0 0;
+    margin: 0;
   }
 
   .btn {
     margin: 0.5rem 0.5rem 0 0;
   }
+}
+
+.hero-logo {
+  display: block;
+  width: 180px;
+  height: 180px;
+}
+
+.hero-text {
+  font-size: 1.1rem;
+  max-width: 46rem;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Home page only: hide Quarto's title block, since the hero shows the title
+.home-page #title-block-header {
+  display: none;
+}
+
+// h1 only: Pandoc also copies the class onto the section wrapping the hero text
+h1.hero-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.35rem;
+  border: none;
+
+  .anchorjs-link {
+    display: none;
+  }
+}
+
+.hero-subtitle {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--bs-secondary-color);
 }
 
 // The dark theme's primary blue is too dark for an outline button's text
@@ -76,64 +114,26 @@ body.quarto-dark .hero .btn-outline-primary {
   }
 }
 
-.hero-logo {
-  width: 72px;
-  height: 72px;
-}
-
-@media (max-width: 575.98px) {
+// Phones: stack the logo above the text
+@media (max-width: 767.98px) {
   .hero {
     grid-template-columns: 1fr;
-
-    > p:first-child {
-      grid-row: auto;
-      margin-bottom: 0.75rem;
-    }
+    row-gap: 1rem;
+    padding-top: 1.25rem;
   }
 
   .hero-logo {
-    width: 60px;
-    height: 60px;
+    width: 112px;
+    height: 112px;
   }
-}
 
-// ---------------------------------------------------------------- home: stats
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-  margin: 1.75rem 0 2rem;
-}
-
-@media (max-width: 575.98px) {
-  .stats-strip {
-    grid-template-columns: repeat(2, 1fr);
+  h1.hero-title {
+    font-size: 1.8rem;
   }
-}
 
-.stat {
-  @extend %bda-card;
-  padding: 0.85rem 0.75rem;
-  text-align: center;
-
-  p {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    margin: 0;
+  .hero-subtitle {
+    font-size: 1.1rem;
   }
-}
-
-.stat-num {
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--bda-accent);
-}
-
-.stat-label {
-  font-size: 0.85rem;
-  color: var(--bs-secondary-color);
 }
 
 // ---------------------------------------------------------------- home: audience
@@ -276,13 +276,19 @@ body.quarto-dark .hero .btn-outline-primary {
     box-shadow: 0 0 0 3px var(--bs-body-bg);
   }
 
+  // Year in a fixed left column, text to its right (the text stays one paragraph)
   p {
+    position: relative;
     margin: 0;
+    padding-left: 7rem;
   }
 }
 
 .timeline-year {
-  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6.5rem;
   font-weight: 700;
   color: var(--bda-accent);
 }

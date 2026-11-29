@@ -4,6 +4,9 @@ subtitle: "Techniques and tools for working with large-scale datasets in Python"
 sidebar: false
 toc: false
 page-layout: full
+# The title and subtitle are shown inside the hero, next to the logo; the
+# built-in title block is hidden on this page (see .home-page in custom.scss)
+body-classes: home-page
 # Link-preview image (the logo on the page is an SVG, which most previews ignore)
 image: assets/images/bda-logo.png
 ---
@@ -11,26 +14,17 @@ image: assets/images/bda-logo.png
 ::: {.hero}
 ![](assets/images/bda-logo.svg){.hero-logo fig-alt="Course logo"}
 
-A practical course on handling data that is too big or too difficult for your usual tools:
-parallel processing, collecting data at scale from the web, distributed storage with Hadoop, and
-distributed processing and machine learning with Apache Spark, all in Python.
+::: {.hero-text}
+# Big Data Analytics with Python {.hero-title .unnumbered .unlisted}
+
+[Techniques and tools for working with large-scale datasets in Python]{.hero-subtitle}
+
+A practical course on working with data that is too big or too complex for your usual tools:
+parallel and distributed processing, distributed storage with Hadoop, and data processing and
+machine learning with Apache Spark, all in Python.
 
 [Start with the syllabus](syllabus.qmd){.btn .btn-primary}
 [Set up your computer](guides/software-setup.qmd){.btn .btn-outline-primary}
-:::
-
-::: {.stats-strip}
-::: {.stat}
-[8]{.stat-num} [modules]{.stat-label}
-:::
-::: {.stat}
-[11]{.stat-num} [hands-on notebooks]{.stat-label}
-:::
-::: {.stat}
-[2018]{.stat-num} [taught since]{.stat-label}
-:::
-::: {.stat}
-[EN · FR]{.stat-num} [slides]{.stat-label}
 :::
 :::
 
@@ -51,13 +45,6 @@ changes when the data no longer fits in memory or on a single machine.
 :::
 :::
 
-::: {.callout-note}
-## What this course is, and isn't
-This is **not** a course on how to do data analysis. We assume you already know how to clean,
-explore and model data. The course teaches the **techniques and tools for large and difficult
-datasets**.
-:::
-
 ## Modules
 
 Each module page has the lecture slides (English and
@@ -66,25 +53,25 @@ and notebooks you can read here, open in Google Colab, or download.
 
 ::: {.module-list}
 ::: {.module-row .coming-soon}
-[0]{.module-num} [Python Foundations for Data Work](notebooks/00-intro-to-python/index.qmd) [Core Python and pandas refresher · *coming soon*]{.module-desc}
+[0]{.module-num} [Python Foundations for Data Work](notebooks/00-intro-to-python/index.qmd) [Python, pandas and getting data into Python]{.module-desc}
 :::
 ::: {.module-row}
-[1]{.module-num} [Big Data Basics](notebooks/01-big-data-basics/index.qmd) [What makes data "big", and the technology landscape]{.module-desc}
+[1]{.module-num} [Big Data Concepts and Platforms](notebooks/01-big-data-basics/index.qmd) [What makes data big; cloud computing and big data frameworks]{.module-desc}
 :::
 ::: {.module-row}
-[2]{.module-num} [Functional Programming & Parallelism](notebooks/02-functional-programming/index.qmd) [Functional Python and `multiprocessing`]{.module-desc}
+[2]{.module-num} [Parallel and Distributed Computing](notebooks/02-functional-programming/index.qmd) [Functional programming, parallelism in Python, distributed computing]{.module-desc}
 :::
 ::: {.module-row}
-[3]{.module-num} [Data from the Web](notebooks/03-data-from-the-web/index.qmd) [Web APIs and web scraping]{.module-desc}
+[3]{.module-num} [Data from the Web](notebooks/03-data-from-the-web/index.qmd) [Web APIs and web scraping (optional, self-study)]{.module-desc}
 :::
 ::: {.module-row}
-[4]{.module-num} [The Hadoop Ecosystem](notebooks/04-hadoop-ecosystem/index.qmd) [HDFS, MapReduce, Hive and PySpark on a shared cluster]{.module-desc}
+[4]{.module-num} [The Hadoop Ecosystem](notebooks/04-hadoop-ecosystem/index.qmd) [HDFS, MapReduce, YARN and Hive on a shared cluster]{.module-desc}
 :::
 ::: {.module-row}
-[5]{.module-num} [Introduction to Apache Spark](notebooks/05-intro-to-spark/index.qmd) [First Spark application; RDD and DataFrame APIs]{.module-desc}
+[5]{.module-num} [Apache Spark Fundamentals](notebooks/05-intro-to-spark/index.qmd) [Spark's architecture, RDDs, transformations and actions]{.module-desc}
 :::
 ::: {.module-row}
-[6]{.module-num} [Spark Structured APIs](notebooks/06-spark-structured-apis/index.qmd) [Data wrangling with Spark DataFrames]{.module-desc}
+[6]{.module-num} [Spark DataFrames and Pipelines](notebooks/06-spark-structured-apis/index.qmd) [DataFrames, Spark SQL, building and tuning data pipelines]{.module-desc}
 :::
 ::: {.module-row}
 [7]{.module-num} [Machine Learning with Spark](notebooks/07-ml-with-spark/index.qmd) [Model training at scale with Spark MLlib]{.module-desc}
@@ -95,20 +82,16 @@ and notebooks you can read here, open in Google Colab, or download.
 
 ::: {.timeline}
 ::: {.timeline-item}
-[2021–2024]{.timeline-year}
-**AIMS Rwanda**: MSc in Mathematical Sciences (Data Science stream). Also at **AIMS Cameroon** in 2023.
+[2026]{.timeline-year} **ENSEA**, Abidjan, Côte d'Ivoire, with the World Bank (PHASAOC – UEMOA component)
 :::
 ::: {.timeline-item}
-[2019–2020]{.timeline-year}
-**AIMS Rwanda and AIMS Senegal**: [Big Data for Development (BD4D) training programme](https://aims.ac.rw/application/big-data-for-development/)
+[2021–2024]{.timeline-year} **AIMS Rwanda**, MSc in Mathematical Sciences (Data Science stream); also **AIMS Cameroon**, 2023
 :::
 ::: {.timeline-item}
-[2019]{.timeline-year}
-**[UN Statistical Institute for Asia and the Pacific (SIAP)](https://www.unsiap.or.jp/index.html)**, Chiba, Japan, with JICA: [Second Group Training Programme on Theory and Practices in Official Statistics for Monitoring the SDGs](https://www.unsiap.or.jp/event/2019-08-19.html)
+[2019–2020]{.timeline-year} **AIMS Rwanda and AIMS Senegal**, [Big Data for Development (BD4D) training programme](https://aims.ac.rw/application/big-data-for-development/)
 :::
 ::: {.timeline-item}
-[2018]{.timeline-year}
-**[SIAP](https://www.unsiap.or.jp/index.html)**, Chiba, Japan, with JICA: [Theory and Practices in Official Statistics for Monitoring the SDGs](https://www.unsiap.or.jp/event/2018-08-27.html)
+[2018–2019]{.timeline-year} **[UN Statistical Institute for Asia and the Pacific (SIAP)](https://www.unsiap.or.jp/index.html)**, Chiba, Japan, with JICA: group training programmes on official statistics for monitoring the SDGs ([2018](https://www.unsiap.or.jp/event/2018-08-27.html), [2019](https://www.unsiap.or.jp/event/2019-08-19.html))
 :::
 :::
 
