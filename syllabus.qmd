@@ -19,7 +19,7 @@ French slides / Diapositives en français: [Translated versions](https://worldba
 | 0 | [Python Foundations for Data Work](notebooks/00-intro-to-python/index.qmd) | — | Coming soon |
 | 1 | [Big Data Basics](notebooks/01-big-data-basics/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MRItEdmQOM5M8erMHDxsgn7Q87UGnGoi/edit?usp=sharing) | — |
 | 2 | [Functional Programming & Parallelism](notebooks/02-functional-programming/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MS06NU7eB8-H0PoPKy5o1mP9ipC3oaLQ/edit?usp=sharing) | 2 |
-| 3 | [Data from the Web](notebooks/03-data-from-the-web/index.qmd) | [Slides](https://docs.google.com/presentation/d/1NTs8EcxknabeTcgOWSua1ziwa6-RdrO_/edit?usp=sharing) | 3 |
+| 3 | [Data from the Web](notebooks/03-data-from-the-web/index.qmd) (optional, self-study) | [Slides](https://docs.google.com/presentation/d/1NTs8EcxknabeTcgOWSua1ziwa6-RdrO_/edit?usp=sharing) | 3 |
 | 4 | [The Hadoop Ecosystem](notebooks/04-hadoop-ecosystem/index.qmd) | [Slides](https://docs.google.com/presentation/d/1NZcc_HqFo97nrgSZJL67_EIt4WAvd6pz/edit?usp=sharing) | — |
 | 5 | [Introduction to Apache Spark](notebooks/05-intro-to-spark/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MMsVoKdh57BJuC7zOF1OR1VpjE8Jg3XL/edit?usp=sharing) | 2 |
 | 6 | [Spark Structured APIs](notebooks/06-spark-structured-apis/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MOybfSeofcYoVW82oFiywLs1nulV_vPm/edit?usp=sharing) | 3 |

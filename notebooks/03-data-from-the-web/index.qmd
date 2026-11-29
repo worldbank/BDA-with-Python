@@ -2,6 +2,10 @@
 title: "Module 3: Data from the Web"
 ---
 
+::: {.callout-note}
+Not taught in the November–December 2026 ENSEA course. The materials remain here for self-study.
+:::
+
 ## Overview
 
 Much of the data used in practice comes from the web. This module shows how to collect it with Python: calling web APIs, scraping HTML pages, and downloading text from news sites and Wikipedia.
