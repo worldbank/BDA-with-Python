@@ -16,7 +16,7 @@ French slides / Diapositives en français: [Translated versions](https://worldba
 
 | Module | Topic | Slides | Notebooks |
 |:--|:--|:--|:--|
-| 0 | [Introduction to Python](notebooks/00-intro-to-python/index.qmd) | — | Coming soon |
+| 0 | [Python Foundations for Data Work](notebooks/00-intro-to-python/index.qmd) | — | Coming soon |
 | 1 | [Big Data Basics](notebooks/01-big-data-basics/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MRItEdmQOM5M8erMHDxsgn7Q87UGnGoi/edit?usp=sharing) | — |
 | 2 | [Functional Programming & Parallelism](notebooks/02-functional-programming/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MS06NU7eB8-H0PoPKy5o1mP9ipC3oaLQ/edit?usp=sharing) | 2 |
 | 3 | [Data from the Web](notebooks/03-data-from-the-web/index.qmd) | [Slides](https://docs.google.com/presentation/d/1NTs8EcxknabeTcgOWSua1ziwa6-RdrO_/edit?usp=sharing) | 3 |
@@ -52,7 +52,7 @@ The schedule changes with each iteration of the course; the module pages do not.
 
 | Week / day | Module | Slides | Notebooks | Due |
 |:--|:--|:--|:--|:--|
-| TODO | 0 · Introduction to Python | — | — | |
+| TODO | 0 · Python Foundations for Data Work | — | — | |
 | TODO | 1 · Big Data Basics | ✓ | — | |
 | TODO | 2 · Functional Programming & Parallelism | ✓ | 2 | |
 | TODO | 3 · Data from the Web | ✓ | 3 | |

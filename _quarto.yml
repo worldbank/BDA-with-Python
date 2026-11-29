@@ -41,7 +41,7 @@ website:
         href: syllabus.qmd
       - text: Modules
         menu:
-          - text: "0 · Introduction to Python"
+          - text: "0 · Python Foundations for Data Work"
             href: notebooks/00-intro-to-python/index.qmd
           - text: "1 · Big Data Basics"
             href: notebooks/01-big-data-basics/index.qmd
@@ -84,7 +84,7 @@ website:
       style: docked
       collapse-level: 1
       contents:
-        - section: "0 · Introduction to Python"
+        - section: "0 · Python Foundations for Data Work"
           href: notebooks/00-intro-to-python/index.qmd
         - section: "1 · Big Data Basics"
           href: notebooks/01-big-data-basics/index.qmd

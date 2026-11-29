@@ -1,5 +1,5 @@
 ---
-title: "Module 0: Introduction to Python"
+title: "Module 0: Python Foundations for Data Work"
 ---
 
 ::: {.callout-note}
@@ -9,7 +9,7 @@ The hands-on notebooks for this module are not available yet.
 
 ## Overview
 
-A refresher on the Python you need for the rest of the course: core syntax, data structures, functions, and working with data in pandas.
+The Python you need for the rest of the course: core syntax and data structures, control flow and functions, packages and environments, working with tables in pandas, and getting data into Python from files (CSV, Excel, Stata, Parquet) and from an API.
 
 ::: {.callout-warning appearance="minimal"}
 **TODO (instructor):** check this overview and add an estimated time for the module.
