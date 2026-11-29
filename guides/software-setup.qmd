@@ -47,10 +47,10 @@ For example, a locked-down work laptop. Run the notebooks in your browser with G
 ## Requirements
 
 - **Operating system:** Windows 10 or 11, macOS 12 or later, or Linux.
-- **Memory (RAM):** 8 GB minimum; 16 GB if you will run the Hadoop sandbox in Module 4.
+- **Memory (RAM):** 8 GB minimum.
 - **Disk space:** about 5 GB free, plus room for the datasets.
 - **Admin rights:** not needed. Miniforge and the course environment install into your own user
-  folder. You only need admin rights for the optional extras below (WSL2, the Hadoop sandbox).
+  folder. You only need admin rights for the optional WSL2 setup below.
 - **Internet:** a reasonable connection for the downloads (about 1–2 GB).
 
 ::: {.callout-tip collapse="true"}
@@ -62,8 +62,8 @@ rights to install), where Spark runs a little more smoothly and writing files fr
 inside your Ubuntu terminal.
 :::
 
-The Hadoop sandbox for Module 4 is a separate, larger install with its own
-[guide](hadoop-sandbox-setup.qmd). You don't need it to start the course.
+The Module 4 Hadoop labs run on a shared cluster in Google Cloud, so there is nothing extra to
+install for them; see [Hadoop cluster (Google Cloud Dataproc)](hadoop-cluster.qmd).
 
 ---
 

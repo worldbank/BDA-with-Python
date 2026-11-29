@@ -10,7 +10,7 @@ sidebar: false
 - [Lecture slides folder](https://drive.google.com/drive/folders/1-Kz1nb47LbpdI3mSYx0kod8xyOfd8GTM?usp=sharing)
   (Google Drive). Each module page also links to its own slides.
 - [Software folder](https://drive.google.com/drive/folders/1zmI7UaStOhTSZlmWXaAaMrPixVzckyEx?usp=sharing)
-  (Google Drive): large installers, such as the Hadoop sandbox.
+  (Google Drive): large installers.
 
 ## Official documentation
 
