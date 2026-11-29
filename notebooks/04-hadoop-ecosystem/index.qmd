@@ -9,7 +9,7 @@ The hands-on notebooks for this module are not available yet.
 
 ## Overview
 
-The Hadoop ecosystem: distributed storage with HDFS, resource management with YARN, and the MapReduce programming model. Hands-on work uses the Hortonworks HDP sandbox.
+The Hadoop ecosystem: distributed storage with HDFS, resource management with YARN, and the MapReduce programming model. Hands-on work uses a shared Hadoop cluster on Google Cloud Dataproc.
 
 ::: {.callout-warning appearance="minimal"}
 **TODO (instructor):** check this overview and add an estimated time for the module.
@@ -36,9 +36,18 @@ The labs run on a shared Hadoop cluster in Google Cloud, so there is nothing to 
 
 ## Hands-on
 
-**Scripts** (run from a terminal):
+Two labs on the shared [Hadoop cluster (Google Cloud Dataproc)](../../guides/hadoop-cluster.qmd).
+The step-by-step instructions are handed out in class.
 
-- [`WordCount.java`](https://github.com/worldbank/BDA-with-Python/blob/main/notebooks/04-hadoop-ecosystem/WordCount.java): The classic MapReduce word-count example in Java.
+1. **Lab 1: HDFS.** Load data into your own HDFS folder and explore it with HDFS commands and the
+   HDFS web interface.
+2. **Lab 2: MapReduce, Hive and PySpark.** Process the same data three ways: a MapReduce job,
+   Hive queries, and PySpark.
+
+**MapReduce examples:**
+
+- [`WordCount.java`](https://github.com/worldbank/BDA-with-Python/blob/main/notebooks/04-hadoop-ecosystem/WordCount.java): the classic MapReduce word-count example in Java.
+- [`mapper.py`](https://github.com/worldbank/BDA-with-Python/blob/main/infra/dataproc/mapper.py) and [`reducer.py`](https://github.com/worldbank/BDA-with-Python/blob/main/infra/dataproc/reducer.py): a Hadoop Streaming job in Python that counts calls per cell tower; used in Lab 2.
 
 ## Exercises
 
