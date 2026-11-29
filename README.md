@@ -24,8 +24,8 @@ This repository holds the source files for the website.
 Follow the **[setup guide](https://worldbank.github.io/BDA-with-Python/guides/software-setup.html)**
 on the website. It starts from scratch (you don't need Python installed already), and a single step
 installs everything the course needs: **Python, Jupyter, Java and PySpark**. You don't need to
-install PySpark separately. The Hadoop sandbox for Module 4 has its own
-[guide](https://worldbank.github.io/BDA-with-Python/guides/hadoop-sandbox-setup.html).
+install PySpark separately. The Module 4 Hadoop labs run on a shared
+[cluster in Google Cloud](https://worldbank.github.io/BDA-with-Python/guides/hadoop-cluster.html), so there is nothing extra to install.
 
 <details>
 <summary><b>Already use conda (Anaconda or Miniforge)?</b> Short version</summary>

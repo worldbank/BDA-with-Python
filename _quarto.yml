@@ -8,6 +8,9 @@ project:
     - "guides/*.qmd"
     - "guides/contributing.md"
     - "guides/*.ipynb"
+  # Self-contained pages copied to the site as-is (not rendered by Quarto)
+  resources:
+    - project/mpd-sizing-calculator.html
 
 # Notebooks are shown with their stored outputs; the build never runs code,
 # so it needs neither Spark nor the course datasets.
@@ -41,7 +44,7 @@ website:
         href: syllabus.qmd
       - text: Modules
         menu:
-          - text: "0 · Introduction to Python"
+          - text: "0 · Python Foundations for Data Work"
             href: notebooks/00-intro-to-python/index.qmd
           - text: "1 · Big Data Basics"
             href: notebooks/01-big-data-basics/index.qmd
@@ -63,10 +66,14 @@ website:
             href: guides/software-setup.qmd
           - text: "PySpark: test and troubleshoot"
             href: guides/pyspark-setup.qmd
-          - text: Hadoop sandbox (Module 4)
-            href: guides/hadoop-sandbox-setup.qmd
+          - text: Hadoop cluster (Module 4)
+            href: guides/hadoop-cluster.qmd
           - text: Check your setup (notebook)
             href: guides/check-setup.ipynb
+      - text: Course project
+        menu:
+          - text: MPD sizing calculator
+            href: project/mpd-sizing-calculator.html
       - text: Resources
         href: resources.qmd
       - text: About
@@ -84,7 +91,7 @@ website:
       style: docked
       collapse-level: 1
       contents:
-        - section: "0 · Introduction to Python"
+        - section: "0 · Python Foundations for Data Work"
           href: notebooks/00-intro-to-python/index.qmd
         - section: "1 · Big Data Basics"
           href: notebooks/01-big-data-basics/index.qmd
@@ -123,7 +130,7 @@ website:
       contents:
         - guides/software-setup.qmd
         - guides/pyspark-setup.qmd
-        - guides/hadoop-sandbox-setup.qmd
+        - guides/hadoop-cluster.qmd
         - guides/check-setup.ipynb
 
   page-footer:

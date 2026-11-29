@@ -8,7 +8,7 @@ is **<https://github.com/worldbank/BDA-with-Python>** and the website is
 **<https://worldbank.github.io/BDA-with-Python/>**.
 
 The steps are the same for every module. As a worked example, they add an *Introduction to Python*
-notebook to **Module 0**, which is currently a placeholder page in `notebooks/00-intro-to-python/`.
+notebook to **Module 0 (Python Foundations for Data Work)**, which is currently a placeholder page in `notebooks/00-intro-to-python/`.
 For another module, replace `00-intro-to-python` with that module's folder (for example
 `05-intro-to-spark`) and the file names with your own.
 
@@ -107,7 +107,7 @@ In `_quarto.yml`, find the sidebar entry for the module. If it has no `contents:
 Module 0 doesn't), add one, the same way Modules 2–7 do:
 
 ```yaml
-        - section: "0 · Introduction to Python"
+        - section: "0 · Python Foundations for Data Work"
           href: notebooks/00-intro-to-python/index.qmd
           contents:
             - notebooks/00-intro-to-python/intro-to-python.ipynb
