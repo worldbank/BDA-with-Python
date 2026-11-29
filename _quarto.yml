@@ -70,10 +70,6 @@ website:
             href: guides/hadoop-cluster.qmd
           - text: Check your setup (notebook)
             href: guides/check-setup.ipynb
-      - text: Course project
-        menu:
-          - text: MPD sizing calculator
-            href: project/mpd-sizing-calculator.html
       - text: Resources
         href: resources.qmd
       - text: About
