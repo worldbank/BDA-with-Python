@@ -24,7 +24,7 @@ Find the tower column in the CSV header: its name and its position (counting fro
 
 ```bash
 gcloud storage cp gs://<PROJECT_ID>-bda/scripts/*.py .
-hdfs dfs -put simulated_cdrs /user/<name>/cdrs
+hdfs dfs -put synthetic-cdrs /user/<name>/cdrs
 mapred streaming -files mapper.py,reducer.py -cmdenv TOWER_COL=<index> -cmdenv TOWER_NAME=<column name> \
   -mapper "python3 mapper.py" -reducer "python3 reducer.py" \
   -input /user/<name>/cdrs -output /user/<name>/calls_per_tower
