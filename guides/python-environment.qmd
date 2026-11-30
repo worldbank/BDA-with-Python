@@ -14,18 +14,19 @@ downloads are large. It takes **about 30–45 minutes**.
 **What you'll install**, all in one place (a conda *environment* called `bda`):
 
 - **Python**, the programming language used throughout the course
-- **Jupyter**, where you open and run the course notebooks
+- **Jupyter**, which runs the course notebooks
+- **VS Code**, the editor where you open and run the notebooks
 - **Java 17**, which Spark needs to run
 - **PySpark**, Apache Spark for Python
 - **The course packages**: pandas, scikit-learn, requests, BeautifulSoup and the others the notebooks use
 
-A single command in [Step 4](#step-4) installs all of them. You don't need to install Java or
-PySpark separately.
+A single command in [Step 4](#step-4) installs everything except VS Code, which you install in
+[Step 5](#step-5). You don't need to install Java or PySpark separately.
 
 ::: {.callout-tip}
 ## You're done when the check notebook shows all ✅
 Setup isn't finished when the installation ends: it's finished when the check-setup notebook in
-[Step 5](#step-5) shows ✅ for every check.
+[Step 6](#step-6) shows ✅ for every check.
 :::
 
 ## Choose your path
@@ -131,7 +132,15 @@ version number, go to [Step 3](#step-3).
 
 ::: {.callout-note}
 ## Why Miniforge and not Anaconda?
-Anaconda Distribution is free for students at accredited universities, individuals, and organizations with fewer than 200 employees. If you work at a large organization (including government agencies and NGOs), using Anaconda may require a paid license. Miniforge is free for everyone, so it's the safe default. If you already have Anaconda, you can keep it; just use the `conda-forge` channel as shown below.
+Anaconda and Miniconda download packages from Anaconda's own channel, which requires a paid licence
+for organisations with 200 or more staff, including government agencies; Miniforge uses only the
+free conda-forge channel. Anaconda users can keep using it.
+:::
+
+::: {.callout-tip collapse="true"}
+## Slow internet? Use the USB drive
+The Miniforge installers for Windows, macOS and Linux are in the `installers/` folder on the course
+USB drive. Copy the one for your computer and run it as described below.
 :::
 
 ::: {.panel-tabset}
@@ -238,7 +247,9 @@ course folder at `C:\bda` or `~/bda`.
 
 This step installs **Python, Jupyter, Java 17, PySpark and all the course packages** into one
 environment called `bda`, using the `environment.yml` file in the course folder. **You don't need
-to install Java or PySpark separately.** It takes **5–15 minutes**, depending on your connection.
+to install Java or PySpark separately.** Java is installed automatically with the environment. You
+don't need to download it from Oracle or create any account. It takes **5–15 minutes**, depending on
+your connection.
 
 ::: {.panel-tabset}
 ## Terminal
@@ -271,12 +282,51 @@ If you use Anaconda and prefer clicking:
 Need another package later? With the environment active, run
 `conda install -c conda-forge <package>`, or `pip install <package>` if it isn't on conda-forge.
 
-## Step 5: Test your setup {#step-5}
+## Step 5: Install VS Code {#step-5}
+
+**Visual Studio Code** (VS Code) is a free editor from Microsoft. We use it to open and run the
+course notebooks.
+
+::: {.callout-tip collapse="true"}
+## Slow internet? Use the USB drive
+The VS Code installers for Windows, macOS and Linux are in the `installers/` folder on the course
+USB drive. Copy the one for your computer and run it as described below.
+:::
+
+1. **Download and install VS Code** from <https://code.visualstudio.com>.
+   - **Windows:** choose the **User Installer**; it doesn't need admin rights. Accept the defaults.
+   - **macOS:** open the downloaded file and drag **Visual Studio Code** into **Applications**.
+   - **Linux:** install the `.deb` or `.rpm` package for your distribution.
+2. **Install the Python and Jupyter extensions.** In VS Code, open the **Extensions** view
+   (**Ctrl+Shift+X** on Windows and Linux, **Cmd+Shift+X** on macOS), search for **Python** and
+   install it, then search for **Jupyter** and install it. Both are published by **Microsoft**.
+3. **Open the course folder:** **File → Open Folder**, then choose your course folder (`C:\bda` or
+   `~/bda`).
+4. **Select the `bda` environment as the Python interpreter.** Press **Ctrl+Shift+P** (**Cmd+Shift+P**
+   on macOS), type **Python: Select Interpreter**, and choose the one with `bda` in its name.
+5. **Select `bda` as the notebook kernel.** When you open a notebook, click **Select Kernel** in the
+   top right, choose **Python Environments**, then `bda`. VS Code remembers this for the folder.
+
+If `bda` doesn't appear in the list, close and reopen VS Code after creating the environment
+(Step 4).
+
+## Step 6: Test your setup {#step-6}
 
 **Setup isn't finished until this step shows all ✅.** Most problems show up here, not during
 installation, so don't skip it.
 
-### 5a. Check-setup notebook (recommended)
+### 6a. Run the check-setup notebook in VS Code (recommended)
+
+1. In VS Code, with the course folder open (Step 5), open **`guides`** then **`check-setup.ipynb`**
+   in the Explorer on the left ([view it on this site](check-setup.ipynb)).
+2. Check that the kernel name in the top right shows **`bda`**. If not, click it and choose
+   **Python Environments → bda**.
+3. Click **Run All** at the top of the notebook. Running everything takes a minute or two.
+
+Every check prints ✅ or ❌, and the last cell tells you whether you're ready. Each ❌ comes with a
+one-line fix.
+
+### 6b. Or run it in JupyterLab
 
 1. In your terminal, with `(bda)` showing and inside the course folder, start JupyterLab:
 
@@ -285,18 +335,11 @@ installation, so don't skip it.
    ```
 
    A browser tab opens. Keep the terminal open while you work; closing it stops Jupyter.
-2. In the file list on the left, open **`guides`** then **`check-setup.ipynb`**
-   ([view it on this site](check-setup.ipynb)).
+2. In the file list on the left, open **`guides`** then **`check-setup.ipynb`**.
 3. Check that the kernel name in the top right says **Python 3 (ipykernel)**.
-4. Choose **Run → Run All Cells**. Running everything takes a minute or two.
+4. Choose **Run → Run All Cells**.
 
-Every check prints ✅ or ❌, and the last cell tells you whether you're ready. Each ❌ comes with a
-one-line fix.
-
-Prefer VS Code? Install the *Python* and *Jupyter* extensions, open the course folder, open the
-notebook, and select the `bda` environment as the kernel.
-
-### 5b. Quick test from the terminal {#test-your-installation}
+### 6c. Quick test from the terminal {#test-your-installation}
 
 If you prefer the terminal, save this as `test_pyspark.py` (or paste it into a notebook cell) and run
 it with `python test_pyspark.py` from the activated environment. It checks the same things as the
@@ -341,7 +384,7 @@ print("PySpark is working.")
 **The Spark UI:** while a Spark session is running, open <http://localhost:4040> to see it; we use
 it in class.
 
-## Step 6: Get the datasets {#step-6}
+## Step 7: Get the datasets {#step-7}
 
 The datasets are too large for the repository, and the notebooks expect them in the `data/raw/`
 folder of your course folder. The [Course datasets](datasets.qmd) page says where to get each one,
@@ -351,8 +394,10 @@ how to copy them, and what each file contains.
 
 ::: {.callout-important}
 ## Every time you work on the course
-Open your terminal (Miniforge Prompt or Anaconda Prompt on Windows) and run these three commands.
-On Windows, the second one is `cd C:\bda`.
+**In VS Code:** open VS Code; it reopens your course folder, with `bda` as the kernel.
+
+**With JupyterLab:** open your terminal (Miniforge Prompt or Anaconda Prompt on Windows) and run
+these three commands. On Windows, the second one is `cd C:\bda`.
 
 ```bash
 conda activate bda
@@ -395,7 +440,7 @@ Then find your error message:
 | `conda: command not found` / "not recognized" | conda isn't on the path of this terminal | On Windows, use Miniforge Prompt or Anaconda Prompt rather than Command Prompt; on macOS/Linux, close the terminal and open a new one after installing. |
 | `JAVA_HOME is not set` / `Java gateway process exited before sending its port number` | Java missing, or `JAVA_HOME` not set | Use the course environment (`conda activate bda`, then start Jupyter), or [install Java manually](#manual-java). Open a new terminal. |
 | `UnsupportedClassVersionError` / `class file version 61.0` | Java too old (8 or 11) | Use the course environment, or install Java 17 and point `JAVA_HOME` to it. Check with `java -version`. |
-| Works in a terminal but not in Jupyter | The notebook uses a different kernel/environment | In Jupyter, choose the kernel from the `bda` environment, or start `jupyter lab` *after* `conda activate bda`. |
+| Works in a terminal but not in a notebook | The notebook uses a different kernel/environment | In VS Code, click the kernel name (top right) and choose **Python Environments → bda**. In JupyterLab, choose the kernel from the `bda` environment, or start `jupyter lab` *after* `conda activate bda`. |
 | Windows: `HADOOP_HOME and hadoop.home.dir are unset`, `winutils.exe`, `NativeIO$Windows` | Missing Hadoop helper files | See [Windows: extra step for writing files](#windows-winutils), or use WSL2. |
 | `Python worker failed to connect back` (Windows) | Spark picks a different Python | Set `PYSPARK_PYTHON=python` in your environment variables, or use WSL2. |
 | `Address already in use` / Spark UI on port 4041 | Another Spark session is still running | Run `spark.stop()` in the other notebook, or restart its kernel. |
