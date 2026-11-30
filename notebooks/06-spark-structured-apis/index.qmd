@@ -4,25 +4,27 @@ title: "Module 6: Spark DataFrames and Pipelines"
 
 ## Overview
 
-Data wrangling with Spark's structured APIs. The module describes the household dataset used in the exercises, then covers creating DataFrames, defining schemas, and common DataFrame transformations.
+Most day-to-day Spark work uses the structured APIs: DataFrames and Spark SQL. This module explains why they replaced RDDs for data science, then works through data wrangling on a household survey dataset: creating DataFrames, defining schemas, working with columns and expressions, filtering, grouping and aggregating, user-defined functions, and moving between Spark, SQL and pandas.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** about 4 hours (1 hour lecture, 3 hours hands-on)
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Compare RDDs with the structured APIs, and choose between RDDs, DataFrames and Spark SQL for a given task.
+- Create Spark DataFrames from files and Python objects, and define schemas with Spark's data types.
+- Select, add, rename and filter columns using expressions and Spark's built-in functions.
+- Aggregate data with `groupBy`, and query the same data with Spark SQL.
+- Write user-defined functions, and convert between Spark DataFrames, pandas DataFrames and RDDs.
 
 ## Before class
 
 Make sure PySpark works on your machine: follow the [Setup guide](../../guides/software-setup.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** [Module 5](../05-intro-to-spark/index.qmd), especially transformations, actions and lazy evaluation. Experience with pandas or SQL helps.
+
+The exercises use the household dataset; see [`data/README.md`](https://github.com/worldbank/BDA-with-Python/blob/main/data/README.md) for how to get it.
 
 ## Lecture slides
 
@@ -69,12 +71,12 @@ Schemas, manipulating columns, filtering, grouping, user-defined functions, and 
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [Spark SQL, DataFrames and Datasets guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
+- [PySpark SQL API reference](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/index.html), including data types and built-in functions
+- [RDD programming guide](https://spark.apache.org/docs/latest/rdd-programming-guide.html), for when you need to drop down to RDDs
+- Damji et al., [*Learning Spark*](https://www.oreilly.com/library/view/learning-spark-2nd/9781492050032/), 2nd edition (O'Reilly), chapters 3–5
+- [Pandas API on Spark](https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/index.html): pandas syntax running on Spark

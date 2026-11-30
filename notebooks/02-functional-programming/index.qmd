@@ -4,23 +4,25 @@ title: "Module 2: Parallel and Distributed Computing"
 
 ## Overview
 
-Big data frameworks such as Apache Spark are built on functional programming, because functional code is easy to parallelise. This module covers the functional programming basics you need in Python, then uses the built-in `multiprocessing` library to speed up CPU-bound and I/O-bound work.
+Big data frameworks such as Apache Spark are built on functional programming, because pure functions on immutable data are easy to run in parallel. This module covers the functional programming you need in Python (first-class functions, `lambda`, and higher-order functions such as `map`, `filter` and `reduce`), then speeds up real programs on a single machine by optimising pandas and using the built-in `multiprocessing` library.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** about 3 hours (1 hour lecture, 2 hours hands-on)
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Explain what functional programming is, and why pure functions and immutable data make code easy to parallelise.
+- Use Python functions as first-class objects: assign them to variables, pass them as arguments and return them from other functions.
+- Write anonymous functions with `lambda`, and use `map`, `filter` and `reduce` to transform and aggregate data.
+- Load large files efficiently with pandas by reading selected columns, a subset of rows, or chunks.
+- Speed up CPU-bound and I/O-bound tasks with `multiprocessing`, choose a sensible number of processes for your machine, and measure the speed-up.
 
 ## Before class
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** [Module 0](../00-intro-to-python/index.qmd) or equivalent Python (functions, lists, dictionaries, basic pandas), and the concepts from [Module 1](../01-big-data-basics/index.qmd), especially CPU-bound vs I/O-bound programs.
+
+Install the course environment by following the [Setup guide](../../guides/software-setup.qmd).
 
 ## Lecture slides
 
@@ -56,12 +58,12 @@ Reading large files in chunks, and parallelising work with `multiprocessing`.
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [Functional Programming HOWTO](https://docs.python.org/3/howto/functional.html) (Python documentation)
+- [`functools` documentation](https://docs.python.org/3/library/functools.html), including `reduce` and `partial`
+- [Functional programming](https://en.wikipedia.org/wiki/Functional_programming) and [lambda calculus](https://en.wikipedia.org/wiki/Lambda_calculus) on Wikipedia
+- [pandas: scaling to large datasets](https://pandas.pydata.org/docs/user_guide/scale.html)
+- [Dask](https://www.dask.org): a parallel computing library with pandas-like APIs, worth exploring on your own
