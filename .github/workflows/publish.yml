@@ -29,14 +29,9 @@ jobs:
       - name: Render site
         run: quarto render
 
+      # Fails on local paths anywhere, and on record-like data in notebook outputs
       - name: Check for leaked paths and sensitive data
-        run: |
-          # class="nyasa-content" (not bare nyasa-content) matches scraped article markup but
-          # not the scraper's own selector code in wiki-pages.ipynb.
-          if grep -rlE '/Users/|hh_id=|cell_id|user_id=|class=\\?"nyasa-content' _site; then
-            echo "::error::Rendered site contains local paths or sensitive data (see files above)"
-            exit 1
-          fi
+        run: python3 .github/scripts/leak_check.py _site
 
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
