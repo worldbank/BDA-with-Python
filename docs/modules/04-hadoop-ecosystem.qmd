@@ -21,9 +21,9 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-The labs run on a shared Hadoop cluster in Google Cloud, so there is nothing to install. On Day 1, give the instructors your Google account email so they can give you access, and read [Hadoop cluster (Google Cloud Dataproc)](../../guides/hadoop-cluster.qmd) before the first lab.
+The labs run on a shared Hadoop cluster in Google Cloud, so there is nothing to install. On Day 1, give the instructors your Google account email so they can give you access, and read [Hadoop cluster (Google Cloud Dataproc)](../guides/hadoop-cluster.qmd) before the first lab.
 
-**Prerequisites:** [Module 1](../01-big-data-basics/index.qmd) (parallel and distributed processing) and `map`/`reduce` from [Module 2](../02-functional-programming/index.qmd). Basic comfort with a terminal helps.
+**Prerequisites:** [Module 1](01-big-data-basics.qmd) (parallel and distributed processing) and `map`/`reduce` from [Module 2](02-functional-programming.qmd). Basic comfort with a terminal helps.
 
 ## Lecture slides
 
@@ -32,7 +32,7 @@ The labs run on a shared Hadoop cluster in Google Cloud, so there is nothing to 
 
 ## Hands-on
 
-Two labs on the shared [Hadoop cluster (Google Cloud Dataproc)](../../guides/hadoop-cluster.qmd).
+Two labs on the shared [Hadoop cluster (Google Cloud Dataproc)](../guides/hadoop-cluster.qmd).
 The step-by-step instructions are handed out in class.
 
 1. **Lab 1: HDFS.** Load data into your own HDFS folder and explore it with HDFS commands and the

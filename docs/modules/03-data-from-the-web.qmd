@@ -40,7 +40,7 @@ Some exercises need a free [OpenWeather](https://openweathermap.org/api) API key
 ### Introduction to Using APIs
 Request and parse JSON from the Open Notify, OpenWeather and World Bank APIs.
 
-[View](intro-to-apis.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/03-data-from-the-web/intro-to-apis.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/03-data-from-the-web/intro-to-apis.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/03-data-from-the-web/intro-to-apis.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
@@ -49,7 +49,7 @@ Request and parse JSON from the Open Notify, OpenWeather and World Bank APIs.
 ### Web Scraping 101
 Scrape a race-results table with `requests` and BeautifulSoup and save it as CSV.
 
-[View](intro-to-web-scraping.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/03-data-from-the-web/intro-to-web-scraping.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/03-data-from-the-web/intro-to-web-scraping.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/03-data-from-the-web/intro-to-web-scraping.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
@@ -58,7 +58,7 @@ Scrape a race-results table with `requests` and BeautifulSoup and save it as CSV
 ### Collecting Text Data from the Web
 Scrape news articles and download Wikipedia pages for a list of countries.
 
-[View](wiki-pages.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/03-data-from-the-web/wiki-pages.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/03-data-from-the-web/wiki-pages.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/03-data-from-the-web/wiki-pages.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::

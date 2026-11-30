@@ -20,9 +20,9 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-**Prerequisites:** [Module 0](../00-intro-to-python/index.qmd) or equivalent Python (functions, lists, dictionaries, basic pandas), and the concepts from [Module 1](../01-big-data-basics/index.qmd), especially CPU-bound vs I/O-bound programs.
+**Prerequisites:** [Module 0](00-intro-to-python.qmd) or equivalent Python (functions, lists, dictionaries, basic pandas), and the concepts from [Module 1](01-big-data-basics.qmd), especially CPU-bound vs I/O-bound programs.
 
-Install the course environment by following the [Python environment setup](../../guides/python-environment.qmd).
+Install the course environment by following the [Python environment setup](../guides/python-environment.qmd).
 
 ## Lecture slides
 
@@ -36,7 +36,7 @@ Install the course environment by following the [Python environment setup](../..
 ### Functional Programming
 Functions as first-class citizens, anonymous functions, and `map`, `filter` and `reduce`.
 
-[View](functional-programming.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/02-functional-programming/functional-programming.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/02-functional-programming/functional-programming.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/02-functional-programming/functional-programming.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
@@ -45,7 +45,7 @@ Functions as first-class citizens, anonymous functions, and `map`, `filter` and 
 ### Parallel Processing in Python
 Reading large files in chunks, and parallelising work with `multiprocessing`.
 
-[View](intro-to-parallelism-in-python.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/02-functional-programming/intro-to-parallelism-in-python.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/02-functional-programming/intro-to-parallelism-in-python.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/02-functional-programming/intro-to-parallelism-in-python.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
