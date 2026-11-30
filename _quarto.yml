@@ -6,6 +6,8 @@ project:
     - "docs/**/*.qmd"                 # syllabus, module pages, guides
     - "docs/guides/contributing.md"
     - "notebooks/**/*.ipynb"
+    # Files starting with "_" (e.g. notebooks/_template.ipynb) are not website pages
+    - "!**/_*"
   # Self-contained pages copied to the site as-is (not rendered by Quarto)
   resources:
     - docs/project/mpd-sizing-calculator.html
