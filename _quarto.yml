@@ -11,6 +11,8 @@ project:
     - "guides/*.ipynb"
   # Self-contained pages copied to the site as-is (not rendered by Quarto)
   resources:
+    - docs/project/mpd-sizing-calculator.html
+    # Redirect from the calculator's old address (aliases only work for rendered pages)
     - project/mpd-sizing-calculator.html
 
 # Notebooks are shown with their stored outputs; the build never runs code,
