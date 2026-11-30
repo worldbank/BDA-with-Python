@@ -407,7 +407,7 @@ If `bda` doesn't appear in the list, close and reopen VS Code after creating the
 **Setup isn't finished until this step shows all ✅.** Most problems show up here, not during
 installation, so don't skip it.
 
-### 6a. Run the check-setup notebook in VS Code (recommended)
+### 6a. Run the check-setup notebook in VS Code (recommended) {#test-your-installation}
 
 1. In VS Code, with the course folder open (Step 5), open **`guides`** then **`check-setup.ipynb`**
    in the Explorer on the left ([view it on this site](check-setup.ipynb)).
@@ -417,6 +417,12 @@ installation, so don't skip it.
 
 Every check prints ✅ or ❌, and the last cell tells you whether you're ready. Each ❌ comes with a
 one-line fix.
+
+**Success looks like:** ✅ on every line, and a last cell that says you're ready for the course. Some
+`WARN` lines from Spark (e.g. about native-hadoop libraries) are normal and can be ignored.
+
+**The Spark UI:** the notebook ends with a short "See Spark in action" cell. While it runs, open
+<http://localhost:4040> to see the Spark UI; we use it in class.
 
 ### 6b. Or run it in JupyterLab
 
@@ -430,51 +436,6 @@ one-line fix.
 2. In the file list on the left, open **`guides`** then **`check-setup.ipynb`**.
 3. Check that the kernel name in the top right says **Python 3 (ipykernel)**.
 4. Choose **Run → Run All Cells**.
-
-### 6c. Quick test from the terminal {#test-your-installation}
-
-If you prefer the terminal, save this as `test_pyspark.py` (or paste it into a notebook cell) and run
-it with `python test_pyspark.py` from the activated environment. It checks the same things as the
-notebook's Spark test.
-
-```python
-# ============================================================
-# Start a local Spark session
-# ============================================================
-from pyspark.sql import SparkSession
-import pyspark.sql.functions as F
-
-spark = (
-    SparkSession.builder
-    .master("local[*]")
-    .appName("bda-setup-test")
-    .getOrCreate()
-)
-print("Spark version:", spark.version)
-
-# ============================================================
-# Create a small DataFrame and run a transformation
-# ============================================================
-df = spark.createDataFrame(
-    [("Kigali", 1_745_555), ("Lilongwe", 1_122_000), ("Nairobi", 4_397_073)],
-    ["city", "population"],
-)
-df.withColumn("pop_millions", F.round(F.col("population") / 1e6, 2)).show()
-
-# ============================================================
-# Write to and read back from disk
-# ============================================================
-df.write.mode("overwrite").parquet("spark_test_output")
-print("Rows read back:", spark.read.parquet("spark_test_output").count())
-
-spark.stop()
-print("PySpark is working.")
-```
-
-**Success looks like:** a Spark version starting with `4.`, a 3-row table, `Rows read back: 3`, and `PySpark is working.` Some `WARN` lines (e.g. about native-hadoop libraries) are normal and can be ignored. You can delete the `spark_test_output` folder afterwards.
-
-**The Spark UI:** while a Spark session is running, open <http://localhost:4040> to see it; we use
-it in class.
 
 ## Step 7: Get the datasets {#step-7}
 
