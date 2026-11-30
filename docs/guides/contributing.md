@@ -1,5 +1,7 @@
 ---
 title: "Contributing: adding a notebook to a module"
+aliases:
+  - ../../guides/contributing.html
 sidebar: false
 ---
 

@@ -1,5 +1,7 @@
 ---
 title: "activity_log_raw: activity log"
+aliases:
+  - ../../../guides/datasets/activity-log-raw.html
 ---
 
 A large log of timestamped activity events, used to practise reading and processing a file that

@@ -1,5 +1,7 @@
 ---
 title: "synthetic-cell-locs: cell locations"
+aliases:
+  - ../../../guides/datasets/synthetic-cell-locs.html
 ---
 
 Locations of the mobile network cells in the synthetic CDR data, used to place CDR events on a

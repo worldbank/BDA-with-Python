@@ -1,5 +1,7 @@
 ---
 title: "hh-data-ml: census microdata subset"
+aliases:
+  - ../../../guides/datasets/hh-data-ml.html
 ---
 
 A subset of population and housing census microdata from an unnamed country (not identified for

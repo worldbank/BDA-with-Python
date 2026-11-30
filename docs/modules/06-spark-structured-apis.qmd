@@ -1,5 +1,7 @@
 ---
 title: "Module 6: Spark DataFrames and Pipelines"
+aliases:
+  - ../../notebooks/06-spark-structured-apis/index.html
 ---
 
 ## Overview

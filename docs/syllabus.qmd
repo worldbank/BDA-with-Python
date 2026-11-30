@@ -1,5 +1,7 @@
 ---
 title: "Syllabus"
+aliases:
+  - ../syllabus.html
 sidebar: false
 ---
 

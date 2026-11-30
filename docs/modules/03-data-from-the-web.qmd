@@ -1,5 +1,7 @@
 ---
 title: "Module 3: Data from the Web"
+aliases:
+  - ../../notebooks/03-data-from-the-web/index.html
 ---
 
 ::: {.callout-note}

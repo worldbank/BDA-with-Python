@@ -1,5 +1,7 @@
 ---
 title: "Module 5: Apache Spark Fundamentals"
+aliases:
+  - ../../notebooks/05-intro-to-spark/index.html
 ---
 
 ## Overview

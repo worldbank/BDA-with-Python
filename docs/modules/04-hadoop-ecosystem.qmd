@@ -1,5 +1,7 @@
 ---
 title: "Module 4: The Hadoop Ecosystem"
+aliases:
+  - ../../notebooks/04-hadoop-ecosystem/index.html
 ---
 
 ## Overview

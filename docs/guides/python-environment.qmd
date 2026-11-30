@@ -1,10 +1,11 @@
 ---
 title: "Python environment setup"
 aliases:
-  - ../setup.html
-  - ../pyspark-setup.html
-  - software-setup.html
-  - pyspark-setup.html
+  - ../../guides/python-environment.html
+  - ../../setup.html
+  - ../../pyspark-setup.html
+  - ../../guides/software-setup.html
+  - ../../guides/pyspark-setup.html
 ---
 
 This guide gets your computer ready for the course, starting from nothing: you don't need to have

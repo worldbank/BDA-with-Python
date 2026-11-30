@@ -1,5 +1,7 @@
 ---
 title: "Module 7: Machine Learning with Spark"
+aliases:
+  - ../../notebooks/07-ml-with-spark/index.html
 ---
 
 ## Overview

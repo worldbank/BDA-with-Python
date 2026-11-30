@@ -14,6 +14,9 @@ project:
     - docs/project/mpd-sizing-calculator.html
     # Redirect from the calculator's old address (aliases only work for rendered pages)
     - project/mpd-sizing-calculator.html
+    # Redirect from the check-setup notebook's old page (aliases can't be added to a notebook
+    # without a visible raw cell)
+    - guides/check-setup.html
 
 # Notebooks are shown with their stored outputs; the build never runs code,
 # so it needs neither Spark nor the course datasets.

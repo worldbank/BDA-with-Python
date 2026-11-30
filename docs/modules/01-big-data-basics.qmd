@@ -1,5 +1,7 @@
 ---
 title: "Module 1: Big Data Concepts and Platforms"
+aliases:
+  - ../../notebooks/01-big-data-basics/index.html
 ---
 
 ## Overview

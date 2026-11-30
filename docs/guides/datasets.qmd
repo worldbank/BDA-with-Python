@@ -1,5 +1,7 @@
 ---
 title: "Course datasets"
+aliases:
+  - ../../guides/datasets.html
 ---
 
 The hands-on sessions use four main datasets: synthetic mobile phone data (call detail records and
