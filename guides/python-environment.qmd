@@ -190,6 +190,96 @@ conda --version
 
 If `conda --version` prints something like `conda 25.x`, conda is installed.
 
+## Slow or no internet? Install from the USB drive {#usb-install}
+
+If your internet connection is slow, install the course environment from the USB drive instead of
+downloading it. The drive's `installers/` folder has a ready-made copy of the environment for each
+operating system (`bda-env-<os>`).
+
+::: {.callout-important}
+## This replaces `conda env create`
+Installing from the USB drive replaces Step 4 (`conda env create -f environment.yml`). Do one or the
+other, not both.
+:::
+
+You need conda installed first ([Step 2](#step-2)). If you don't have the course files yet, also do
+[Step 3](#step-3).
+
+::: {.panel-tabset}
+## Windows
+1. Copy `bda-env-windows-x64.zip` from the USB drive's `installers/` folder to your **Downloads**
+   folder.
+2. Open **Miniforge Prompt** and create the environment folder:
+
+   ```bash
+   mkdir %USERPROFILE%\miniforge3\envs\bda
+   ```
+
+3. Extract the pack into it:
+
+   ```bash
+   tar -xf %USERPROFILE%\Downloads\bda-env-windows-x64.zip -C %USERPROFILE%\miniforge3\envs\bda
+   ```
+
+4. Activate the environment and finish the installation:
+
+   ```bash
+   conda activate bda
+   conda-unpack
+   ```
+
+## macOS
+1. Check which Mac you have: **Apple menu → About This Mac**. If **Chip** says *Apple M…*, use
+   `bda-env-macos-arm64.tar.gz`; if **Processor** says *Intel*, use `bda-env-macos-intel.tar.gz`.
+   Copy that file from the USB drive's `installers/` folder to your **Downloads** folder.
+2. In Terminal, create the environment folder:
+
+   ```bash
+   mkdir -p ~/miniforge3/envs/bda
+   ```
+
+3. Extract the pack into it (use `macos-intel` instead of `macos-arm64` on an Intel Mac):
+
+   ```bash
+   tar -xzf ~/Downloads/bda-env-macos-arm64.tar.gz -C ~/miniforge3/envs/bda
+   ```
+
+4. Activate the environment and finish the installation:
+
+   ```bash
+   conda activate bda
+   conda-unpack
+   ```
+
+## Linux
+1. Copy `bda-env-linux-x64.tar.gz` from the USB drive's `installers/` folder to your **Downloads**
+   folder.
+2. In a terminal, create the environment folder:
+
+   ```bash
+   mkdir -p ~/miniforge3/envs/bda
+   ```
+
+3. Extract the pack into it:
+
+   ```bash
+   tar -xzf ~/Downloads/bda-env-linux-x64.tar.gz -C ~/miniforge3/envs/bda
+   ```
+
+4. Activate the environment and finish the installation:
+
+   ```bash
+   conda activate bda
+   conda-unpack
+   ```
+:::
+
+`conda-unpack` takes a minute and prints nothing when it succeeds. The start of your prompt changes
+to `(bda)`. If you installed Anaconda rather than Miniforge, use `anaconda3` instead of `miniforge3`
+in the paths above.
+
+Then skip Step 4 and **continue at [Step 5: Install VS Code](#step-5)**.
+
 ## Step 3: Get the course files {#step-3}
 
 ::: {.panel-tabset}
@@ -250,6 +340,8 @@ environment called `bda`, using the `environment.yml` file in the course folder.
 to install Java or PySpark separately.** Java is installed automatically with the environment. You
 don't need to download it from Oracle or create any account. It takes **5–15 minutes**, depending on
 your connection.
+
+Installed the environment [from the USB drive](#usb-install)? Skip this step.
 
 ::: {.panel-tabset}
 ## Terminal
