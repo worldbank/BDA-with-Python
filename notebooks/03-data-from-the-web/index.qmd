@@ -8,23 +8,25 @@ Not taught in the November–December 2026 ENSEA course. The materials remain he
 
 ## Overview
 
-Much of the data used in practice comes from the web. This module shows how to collect it with Python: calling web APIs, scraping HTML pages, and downloading text from news sites and Wikipedia.
+A lot of data, and some data that exists nowhere else, lives on the web. This module shows how to collect it with Python: calling web APIs and working with the JSON they return, scraping HTML pages with `requests` and BeautifulSoup, and downloading text at scale from news sites and Wikipedia. It also covers the etiquette and legal questions of collecting data online.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** about 3 hours (1 hour lecture, 2 hours hands-on)
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Explain what an API is, make GET requests with `requests`, and interpret HTTP status codes.
+- Parse JSON responses into Python objects and pandas DataFrames, and save the results to CSV.
+- Pull indicators from a real data API, such as the World Bank's World Development Indicators.
+- Inspect a page's HTML structure, extract text and tables with BeautifulSoup, and clean them into a DataFrame.
+- Tell web scraping from web crawling, and collect data responsibly: prefer an API, respect site terms and rate limits.
 
 ## Before class
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** Python basics, Python dictionaries (JSON maps directly onto them) and basic pandas. Knowing what HTML looks like helps but isn't required.
+
+Some exercises need a free [OpenWeather](https://openweathermap.org/api) API key: sign up before class, since new keys can take a few hours to activate.
 
 ## Lecture slides
 
@@ -64,12 +66,12 @@ Scrape news articles and download Wikipedia pages for a list of countries.
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [Requests: Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
+- [Beautiful Soup documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
+- [Scrapy: at a glance](https://docs.scrapy.org/en/latest/intro/overview.html), a framework for larger scraping projects
+- [HTTP status codes](https://restfulapi.net/http-status-codes/) reference
+- [World Bank Indicators API documentation](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation)

@@ -11,29 +11,27 @@ The hands-on notebooks for this module are not available yet.
 
 The Python you need for the rest of the course: core syntax and data structures, control flow and functions, packages and environments, working with tables in pandas, and getting data into Python from files (CSV, Excel, Stata, Parquet) and from an API.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** 4–6 hours, self-paced, before the course starts
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Write and run Python code in JupyterLab using the course environment.
+- Use Python's core data structures (lists, dictionaries, tuples) and control flow (loops, conditions).
+- Organise code into functions and modules, and manage packages in a conda environment.
+- Load data from files (CSV, Excel, Stata, Parquet) and from an API into pandas, then select, filter, group and summarise it.
+- Recognise when a dataset is too large for pandas, and use simple techniques such as chunks and column selection to cope.
 
 ## Before class
 
-Install the course environment by following [Setup](../../guides/software-setup.qmd).
+Install the course environment by following the [Setup guide](../../guides/software-setup.qmd).
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** none in Python. You should already be comfortable with data analysis in another tool, such as SPSS, Stata, R or Excel.
 
 ## Lecture slides
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add slides for this module.
-:::
+This is a self-study module, so it has no lecture slides.
 
 ## Hands-on
 
@@ -46,12 +44,9 @@ Until the notebooks are ready, use one of these Python refreshers:
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [pandas: 10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)
+- [pandas comparison with SPSS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_spss.html) and [with Stata](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_stata.html): useful if you are coming from those tools

@@ -4,25 +4,25 @@ title: "Module 5: Apache Spark Fundamentals"
 
 ## Overview
 
-Apache Spark is the main processing framework in this course. This module runs a first Spark application, compares Spark with pandas on a large CSV file, and introduces Spark's language APIs, from low-level RDDs to DataFrames.
+Apache Spark is the main processing engine in this course. This module explains why Spark replaced Hadoop MapReduce for most work, how a Spark application runs (driver, executors, cluster manager, and jobs, stages and tasks), and the key ideas you need to use it well: partitions, transformations and actions, and lazy evaluation. You then run your first Spark application, compare it with pandas on a large file, and meet Spark's low-level RDD API.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** about 3 hours (1 hour lecture, 2 hours hands-on)
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Explain what Spark is and why it is faster and easier to use than Hadoop MapReduce: in-memory processing, DAG scheduling and high-level APIs.
+- Describe the parts of a Spark application (driver, SparkSession, executors, cluster manager) and how Spark splits work into jobs, stages and tasks.
+- Explain partitions, and how the number of partitions relates to the number of cores doing the work.
+- Distinguish transformations from actions and narrow from wide transformations, and explain lazy evaluation and why shuffles are expensive.
+- Create a SparkSession, read data, run transformations and actions, and monitor the work in the Spark UI.
 
 ## Before class
 
 Make sure PySpark works on your machine: follow the [Setup guide](../../guides/software-setup.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** `map`, `filter`, `reduce` and `lambda` from [Module 2](../02-functional-programming/index.qmd), and MapReduce from [Module 4](../04-hadoop-ecosystem/index.qmd).
 
 ## Lecture slides
 
@@ -60,12 +60,12 @@ The RDD and DataFrame APIs, including a word-count example.
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [Apache Spark documentation](https://spark.apache.org/docs/latest/), including the [PySpark quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/index.html)
+- [Spark web UI guide](https://spark.apache.org/docs/latest/web-ui.html)
+- [Cluster mode overview](https://spark.apache.org/docs/latest/cluster-overview.html): drivers, executors and cluster managers
+- Damji et al., [*Learning Spark*](https://www.oreilly.com/library/view/learning-spark-2nd/9781492050032/), 2nd edition (O'Reilly), chapters 1–3
+- Leskovec, Rajaraman & Ullman, [*Mining of Massive Datasets*](http://www.mmds.org), section 2.4 on Spark and how it extends MapReduce

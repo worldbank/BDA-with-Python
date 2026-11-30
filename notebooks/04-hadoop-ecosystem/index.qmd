@@ -2,32 +2,28 @@
 title: "Module 4: The Hadoop Ecosystem"
 ---
 
-::: {.callout-note}
-## Notebooks coming soon
-The hands-on notebooks for this module are not available yet.
-:::
-
 ## Overview
 
-The Hadoop ecosystem: distributed storage with HDFS, resource management with YARN, and the MapReduce programming model. Hands-on work uses a shared Hadoop cluster on Google Cloud Dataproc.
+Apache Hadoop made it possible to store and process very large datasets on clusters of ordinary computers. This module covers how a compute cluster works, distributed storage with HDFS, resource management with YARN, the MapReduce programming model, and the wider ecosystem (Hive, Pig, Ambari and others). It ends with how to get Hadoop in practice, from vendor platforms to managed cloud services such as Google Cloud Dataproc and AWS EMR. Hands-on work uses a shared Hadoop cluster on Google Cloud Dataproc.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** about 4 hours (lecture and two labs on the shared cluster)
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Describe how a compute cluster is organised, and the main challenges of distributed computing: communication costs, node failures and administration.
+- Explain how HDFS stores data: the NameNode and DataNodes, splitting files into blocks, and replication for fault tolerance.
+- Trace a MapReduce job (map, shuffle and sort, reduce) through the word-count example, and explain why MapReduce is hard to use for iterative and interactive work.
+- Explain the role of YARN, and identify which components are core to Hadoop and which belong to the wider ecosystem.
+- Compare options for getting Hadoop: building your own cluster, vendor distributions, and managed cloud services such as Google Cloud Dataproc and AWS EMR.
+- Load and explore data in HDFS, and process it with a MapReduce job, Hive and PySpark on a real cluster.
 
 ## Before class
 
 The labs run on a shared Hadoop cluster in Google Cloud, so there is nothing to install. On Day 1, give the instructors your Google account email so they can give you access, and read [Hadoop cluster (Google Cloud Dataproc)](../../guides/hadoop-cluster.qmd) before the first lab.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** [Module 1](../01-big-data-basics/index.qmd) (parallel and distributed processing) and `map`/`reduce` from [Module 2](../02-functional-programming/index.qmd). Basic comfort with a terminal helps.
 
 ## Lecture slides
 
@@ -51,12 +47,13 @@ The step-by-step instructions are handed out in class.
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [HDFS architecture guide](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html) (Apache Hadoop documentation)
+- [MapReduce tutorial](https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html) (Apache Hadoop documentation)
+- Leskovec, Rajaraman & Ullman, [*Mining of Massive Datasets*](http://www.mmds.org) (free online), chapter 2 on MapReduce
+- Videos from the slides: [HDFS in brief](https://www.youtube.com/watch?v=1_ly9dZnmWc), [MapReduce in brief](https://www.youtube.com/watch?v=ht3dNvdNDzI) and [YARN in depth](https://www.youtube.com/watch?v=wlouNFscZS0)
+- [Google Cloud Dataproc documentation](https://cloud.google.com/dataproc/docs/concepts/overview)
+- [Kubernetes](https://kubernetes.io/docs/concepts/overview/): increasingly used instead of YARN to run big data workloads

@@ -2,30 +2,25 @@
 title: "Module 1: Big Data Concepts and Platforms"
 ---
 
-::: {.callout-note}
-## Notebooks coming soon
-The hands-on notebooks for this module are not available yet.
-:::
-
 ## Overview
 
-What makes data "big", and the landscape of technologies for storing, processing and modelling large datasets that the rest of the course works through.
+What makes data "big", what organisations do with it, and the landscape of tools for storing, processing and modelling large datasets. The module then introduces parallel and distributed processing, the core idea behind every tool in the rest of the course, and gives practical advice on how to approach a large-data problem before reaching for a cluster.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** about 2 hours (lecture and in-class activities)
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Explain what makes a dataset "big" using the four V's (volume, velocity, variety and veracity), and give examples from your own work.
+- Describe the main families of big data tools (cloud platforms, Hadoop and Spark, NoSQL databases) and what each is used for.
+- Explain parallel processing, the difference between task and data parallelism, and why horizontal scaling beats vertical scaling for big data.
+- Distinguish CPU-bound from I/O-bound programs, and choose a suitable Python approach (`multiprocessing`, `asyncio`, threads) for each.
+- Decide, step by step, how to tackle a large-data problem: optimise pandas, sample, parallelise on one machine, or move to a big data framework.
 
 ## Before class
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** none beyond the course prerequisites. This is the conceptual introduction for the rest of the course.
 
 ## Lecture slides
 
@@ -34,16 +29,18 @@ What makes data "big", and the landscape of technologies for storing, processing
 
 ## Hands-on
 
-Notebooks coming soon.
+This module is lecture-based; hands-on coding starts in Module 2. The slides include two short activities:
+
+- **Tracking the big data hype:** use [Google Trends](https://trends.google.com/trends/) to compare searches for "big data", "machine learning" and "artificial intelligence" over time.
+- **Find your cores:** check how many CPU cores and how much RAM your laptop has (Task Manager on Windows, `sysctl -n hw.ncpu` on macOS, `nproc` on Linux). This is your baseline for the rest of the course.
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [Python `multiprocessing` documentation](https://docs.python.org/3/library/multiprocessing.html)
+- [Python for Scientific Computing: Parallel programming](https://aaltoscicomp.github.io/python-for-scicomp/parallel/) (Aalto University)
+- Gorelick & Ozsvald, [*High Performance Python*](https://www.oreilly.com/library/view/high-performance-python/9781492055013/), 2nd edition (O'Reilly)
+- Leskovec, Rajaraman & Ullman, [*Mining of Massive Datasets*](http://www.mmds.org) (free online), chapter 2 on distributed file systems and MapReduce

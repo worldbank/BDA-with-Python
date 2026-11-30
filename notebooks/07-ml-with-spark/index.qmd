@@ -4,25 +4,27 @@ title: "Module 7: Machine Learning with Spark"
 
 ## Overview
 
-What happens to model training as data grows. The module times scikit-learn on a large dataset, then trains models with Spark MLlib.
+Machine learning is where large datasets bite hardest. This module looks at how data can be big for ML (many observations, many features, or both) and the strategies for coping: reducing the data, faster algorithms, specialised hardware, and distributed training with data and model parallelism. It also covers model compression for serving large models. The hands-on part times scikit-learn as data grows, then builds models with Spark MLlib.
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** check this overview and add an estimated time for the module.
-:::
+**Estimated time:** about 3 hours (1.5 hours lecture and group activities, 1.5 hours hands-on)
 
 ## Learning objectives
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add 3–5 learning objectives.
-:::
+By the end of this module, you should be able to:
+
+- Identify where in the ML pipeline large data causes problems, and how both many observations and many features make data big for ML.
+- Choose a sensible first strategy for a large ML problem, such as downsampling, feature selection or dimensionality reduction, before investing in more compute.
+- Explain distributed training: data vs model parallelism, centralised vs decentralised communication, and synchronous vs asynchronous parameter updates.
+- Describe the four main model compression techniques: quantisation, pruning, knowledge distillation and efficient architectures.
+- Build and evaluate a model with Spark MLlib using transformers, estimators and pipelines.
 
 ## Before class
 
 Make sure PySpark works on your machine: follow the [Setup guide](../../guides/software-setup.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** list prerequisites and readings.
-:::
+**Prerequisites:** [Module 6](../06-spark-structured-apis/index.qmd) (Spark DataFrames), and basic machine learning: training and test sets, fitting and evaluating a model in scikit-learn.
+
+The notebook uses the Kaggle Expedia dataset; see [`data/README.md`](https://github.com/worldbank/BDA-with-Python/blob/main/data/README.md) for how to get it.
 
 ## Lecture slides
 
@@ -51,12 +53,12 @@ Training time with scikit-learn as data grows, then random forests with Spark ML
 
 ## Exercises
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add exercises or check-your-understanding questions.
-:::
+*To be added.*
 
 ## Further reading
 
-::: {.callout-warning appearance="minimal"}
-**TODO (instructor):** add further reading.
-:::
+- [Spark MLlib guide](https://spark.apache.org/docs/latest/ml-guide.html) and [ML pipelines](https://spark.apache.org/docs/latest/ml-pipeline.html)
+- Chip Huyen, [*Machine Learning Systems Design*](https://huyenchip.com/machine-learning-systems-design/toc.html)
+- Ben-Nun & Hoefler, [Demystifying Parallel and Distributed Deep Learning](https://arxiv.org/abs/1802.09941) (2018)
+- [What every user should know about mixed precision training in PyTorch](https://pytorch.org/blog/what-every-user-should-know-about-mixed-precision-training-in-pytorch/)
+- [scikit-learn: strategies to scale computationally](https://scikit-learn.org/stable/computing/scaling_strategies.html)
