@@ -13,7 +13,7 @@ CLUSTER="bda-cluster"
 BUCKET="gs://${PROJECT_ID}-bda"
 IMAGE="2.2-debian12"                 # check for a newer image: gcloud dataproc clusters create --help
 PARTICIPANTS="participants.txt"      # one Google account email per participant, one per line
-CDR_DIR="../../data/raw/simulated_cdrs"
+CDR_DIR="../../data/raw/synthetic-cdrs"
 
 # ====
 # Project and APIs

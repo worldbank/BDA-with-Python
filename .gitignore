@@ -89,22 +89,22 @@ target/
 _build/
 
 # data files
-DATASETS/
+/DATASETS/
 
 # all software
-SOFTWARE/
+/SOFTWARE/
 
 # assessment files
-ASSESSMENTS/
+/ASSESSMENTS/
 
 # Slides
-SLIDES/
+/SLIDES/
 
 # Resources
-RESOURCES/
+/RESOURCES/
 
 # DOCS
-DOCS/
+/DOCS/
 
 
 
