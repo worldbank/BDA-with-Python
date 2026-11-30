@@ -323,7 +323,7 @@ so you're ready for the hands-on sessions from Tuesday onwards. If the internet 
 ask the instructors: the large datasets are also available on a USB drive.
 :::
 
-The datasets are too large for the repository. The notebooks expect them in the `data/` folder at the root of the course repo (most of them in `data/raw/`). The [data README](https://github.com/worldbank/BDA-with-Python/blob/main/data/README.md) lists each file, where to get it, and which notebook uses it.
+The datasets are too large for the repository. The notebooks expect them in the `data/raw/` folder of your course folder. The [Course datasets](datasets.qmd) page says where to get each one (most come on the USB drive), how to copy them, and what each file contains.
 
 ---
 

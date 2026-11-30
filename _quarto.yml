@@ -6,6 +6,7 @@ project:
     - "notebooks/**/*.qmd"
     - "notebooks/**/*.ipynb"
     - "guides/*.qmd"
+    - "guides/datasets/*.qmd"
     - "guides/contributing.md"
     - "guides/*.ipynb"
   # Self-contained pages copied to the site as-is (not rendered by Quarto)
@@ -64,6 +65,8 @@ website:
         menu:
           - text: Setup guide
             href: guides/software-setup.qmd
+          - text: Course datasets
+            href: guides/datasets.qmd
           - text: "PySpark: test and troubleshoot"
             href: guides/pyspark-setup.qmd
           - text: Hadoop cluster (Module 4)
@@ -125,6 +128,13 @@ website:
       style: docked
       contents:
         - guides/software-setup.qmd
+        - section: "Course datasets"
+          href: guides/datasets.qmd
+          contents:
+            - guides/datasets/synthetic-cdrs.qmd
+            - guides/datasets/synthetic-cell-locs.qmd
+            - guides/datasets/activity-log-raw.qmd
+            - guides/datasets/hh-data-ml.qmd
         - guides/pyspark-setup.qmd
         - guides/hadoop-cluster.qmd
         - guides/check-setup.ipynb

@@ -1,0 +1,41 @@
+---
+title: "Course datasets"
+---
+
+The hands-on sessions use four main datasets: synthetic mobile phone data (call detail records and
+cell locations), a large activity log, and a subset of census microdata. This page tells you where
+to get them and where to put them. Each dataset has a page describing its files and columns.
+
+::: {.callout-important}
+## Copy the datasets on Day 1 and keep them for the whole course
+Copy everything from the `datasets-abidjan-2026` folder on the USB drive into the `data/raw/`
+folder of your course folder. You need about 35 GB of free disk space. Don't rename, move or delete
+the files: notebooks from Day 2 to Day 5 depend on them.
+:::
+
+| Dataset | Description | Where to get it | Used in |
+|:--|:--|:--|:--|
+| [`synthetic-cdrs/`](datasets/synthetic-cdrs.qmd) (folder, about 10,000 CSV files, ~12.5 GB) | Synthetic call detail records (CDRs): one row per call or SMS event | USB drive | Days 2–4; course project |
+| [`synthetic-cell-locs.csv`](datasets/synthetic-cell-locs.qmd) (35 KB) | Cell locations (site and cell IDs, latitude, longitude), used to place CDRs on a map. Join to the CDRs on the cell ID | USB drive | Days 3–4; course project |
+| [`activity_log_raw.csv`](datasets/activity-log-raw.qmd) (8.3 GB) | A large log of timestamped activity events (about 190 million rows), used to practise reading and processing files too big for memory | USB drive | Days 2–4 |
+| [`hh-data-ml.csv`](datasets/hh-data-ml.qmd) (3.1 GB, pipe-separated) | Subset of population and housing census microdata from an unnamed country; one row per person. For course use only: do not share | USB drive | Day 5 (machine learning) |
+| Other smaller datasets | Added as needed during the course | [Course datasets folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) | As announced in class |
+
+If you can't get a copy from the USB drive, ask the instructors.
+
+## Where the files go
+
+After copying, your course folder should look like this:
+
+```
+bda/
+└── data/
+    └── raw/
+        ├── synthetic-cdrs/            (about 10,000 .csv files)
+        ├── synthetic-cell-locs.csv
+        ├── activity_log_raw.csv
+        └── hh-data-ml.csv
+```
+
+The notebooks read the files from these paths, relative to their own folder
+(`../../data/raw/...`), so they work without changes once the files are in place.
