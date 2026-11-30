@@ -1,5 +1,5 @@
 ---
-title: "Module 5: Introduction to Apache Spark"
+title: "Module 5: Apache Spark Fundamentals"
 ---
 
 ## Overview

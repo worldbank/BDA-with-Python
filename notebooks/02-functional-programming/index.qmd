@@ -1,5 +1,5 @@
 ---
-title: "Module 2: Functional Programming & Parallelism"
+title: "Module 2: Parallel and Distributed Computing"
 ---
 
 ## Overview
