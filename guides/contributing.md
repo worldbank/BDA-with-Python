@@ -19,7 +19,7 @@ For another module, replace `00-intro-to-python` with that module's folder (for 
 - **Write access:** check that you can push branches to `worldbank/BDA-with-Python`. If you can't,
   ask the course instructor for access; until then, fork the repo and open the pull request from
   your fork.
-- **Course environment:** follow the [Setup guide](software-setup.qmd) to create the `bda` conda
+- **Course environment:** follow [Python environment setup](python-environment.qmd) to create the `bda` conda
   environment. Write and run the notebook in that environment so it works for students.
 - **Quarto (optional):** install [Quarto](https://quarto.org/docs/get-started/) only if you want to
   preview the website locally.

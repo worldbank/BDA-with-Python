@@ -22,7 +22,7 @@ By the end of this module, you should be able to:
 
 **Prerequisites:** [Module 0](../00-intro-to-python/index.qmd) or equivalent Python (functions, lists, dictionaries, basic pandas), and the concepts from [Module 1](../01-big-data-basics/index.qmd), especially CPU-bound vs I/O-bound programs.
 
-Install the course environment by following the [Setup guide](../../guides/software-setup.qmd).
+Install the course environment by following the [Python environment setup](../../guides/python-environment.qmd).
 
 ## Lecture slides
 

@@ -20,7 +20,7 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow the [Setup guide](../../guides/software-setup.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../../guides/python-environment.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
 
 **Prerequisites:** [Module 6](../06-spark-structured-apis/index.qmd) (Spark DataFrames), and basic machine learning: training and test sets, fitting and evaluating a model in scikit-learn.
 
@@ -37,7 +37,7 @@ The notebook uses the Kaggle Expedia dataset; see [`data/README.md`](https://git
 ## Common error: Java version
 Spark notebooks fail with `UnsupportedClassVersionError` or `Java gateway process exited` when Java is
 missing or too old. PySpark 4 needs **Java 17 or later**. See
-[PySpark: test and troubleshoot → Troubleshooting](../../guides/pyspark-setup.qmd#troubleshooting).
+[Python environment setup → Troubleshooting](../../guides/python-environment.qmd#troubleshooting).
 :::
 
 ::: {.nb-grid}
