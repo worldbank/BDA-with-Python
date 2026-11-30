@@ -121,22 +121,19 @@ distributions.
 ## Step 2: Install conda {#step-2}
 
 **conda** installs Python and packages and keeps each project's packages in a separate
-*environment*. We recommend **[Miniforge](https://conda-forge.org/download/)**, a small, free conda
-installer.
+*environment*.
 
-::: {.callout-note}
-## Already have Anaconda or Miniforge?
-Anaconda is fine if it's already installed; you don't need Miniforge as well. Check that conda works
-by running `conda --version` in Anaconda Prompt (Windows) or Terminal (macOS/Linux). If it prints a
-version number, go to [Step 3](#step-3).
-:::
+**First, check whether you already have it.** Open Anaconda Prompt or Miniforge Prompt
+(Windows) or Terminal (macOS/Linux) and run:
 
-::: {.callout-note}
-## Why Miniforge and not Anaconda?
-Anaconda and Miniconda download packages from Anaconda's own channel, which requires a paid licence
-for organisations with 200 or more staff, including government agencies; Miniforge uses only the
-free conda-forge channel. Anaconda users can keep using it.
-:::
+```bash
+conda --version
+```
+
+- **It prints a version number** (for example `conda 25.x`): you already have conda, from
+  Anaconda or Miniforge. **Skip to [Step 3](#step-3).** You don't need to install anything else.
+- **It says "not found" or "not recognized":** install
+  **[Miniforge](https://conda-forge.org/download/)**, a small, free conda installer, as shown below.
 
 ::: {.callout-tip collapse="true"}
 ## Slow internet? Use the USB drive
@@ -190,6 +187,13 @@ conda --version
 :::
 
 If `conda --version` prints something like `conda 25.x`, conda is installed.
+
+::: {.callout-note collapse="true"}
+## Why Miniforge rather than Anaconda?
+Anaconda's own package channel requires a paid licence for organisations with 200 or more
+staff, which can include government agencies. Miniforge uses only the free conda-forge
+channel. If you already have Anaconda, you can use it for this course.
+:::
 
 ## Slow or no internet? Install from the USB drive {#usb-install}
 
