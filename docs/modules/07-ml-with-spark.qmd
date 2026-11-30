@@ -1,5 +1,7 @@
 ---
 title: "Module 7: Machine Learning with Spark"
+aliases:
+  - ../../notebooks/07-ml-with-spark/index.html
 ---
 
 ## Overview
@@ -20,9 +22,9 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow [Python environment setup](../../guides/python-environment.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../../notebooks/00-intro-to-python/00-check-setup.ipynb).
 
-**Prerequisites:** [Module 6](../06-spark-structured-apis/index.qmd) (Spark DataFrames), and basic machine learning: training and test sets, fitting and evaluating a model in scikit-learn.
+**Prerequisites:** [Module 6](06-spark-structured-apis.qmd) (Spark DataFrames), and basic machine learning: training and test sets, fitting and evaluating a model in scikit-learn.
 
 The notebook uses the Kaggle Expedia dataset; see [`data/README.md`](https://github.com/worldbank/BDA-with-Python/blob/main/data/README.md) for how to get it.
 
@@ -37,7 +39,7 @@ The notebook uses the Kaggle Expedia dataset; see [`data/README.md`](https://git
 ## Common error: Java version
 Spark notebooks fail with `UnsupportedClassVersionError` or `Java gateway process exited` when Java is
 missing or too old. PySpark 4 needs **Java 17 or later**. See
-[Python environment setup → Troubleshooting](../../guides/python-environment.qmd#troubleshooting).
+[Python environment setup → Troubleshooting](../guides/python-environment.qmd#troubleshooting).
 :::
 
 ::: {.nb-grid}
@@ -45,7 +47,7 @@ missing or too old. PySpark 4 needs **Java 17 or later**. See
 ### ML with Large Datasets
 Training time with scikit-learn as data grows, then random forests with Spark MLlib.
 
-[View](ml-with-large-datasets.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/07-ml-with-spark/ml-with-large-datasets.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/07-ml-with-spark/ml-with-large-datasets.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/07-ml-with-spark/ml-with-large-datasets.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::

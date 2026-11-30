@@ -2,16 +2,18 @@ project:
   type: website
   output-dir: _site
   render:
-    - "*.qmd"
-    - "notebooks/**/*.qmd"
+    - "*.qmd"                         # home, about, resources
+    - "docs/**/*.qmd"                 # syllabus, module pages, guides
+    - "docs/guides/contributing.md"
     - "notebooks/**/*.ipynb"
-    - "guides/*.qmd"
-    - "guides/datasets/*.qmd"
-    - "guides/contributing.md"
-    - "guides/*.ipynb"
   # Self-contained pages copied to the site as-is (not rendered by Quarto)
   resources:
+    - docs/project/mpd-sizing-calculator.html
+    # Redirect from the calculator's old address (aliases only work for rendered pages)
     - project/mpd-sizing-calculator.html
+    # Redirect from the check-setup notebook's old page (aliases can't be added to a notebook
+    # without a visible raw cell)
+    - guides/check-setup.html
 
 # Notebooks are shown with their stored outputs; the build never runs code,
 # so it needs neither Spark nor the course datasets.
@@ -42,37 +44,37 @@ website:
       - text: Home
         href: index.qmd
       - text: Syllabus
-        href: syllabus.qmd
+        href: docs/syllabus.qmd
       - text: Modules
         menu:
           - text: "0 · Python Foundations for Data Work"
-            href: notebooks/00-intro-to-python/index.qmd
+            href: docs/modules/00-intro-to-python.qmd
           - text: "1 · Big Data Concepts and Platforms"
-            href: notebooks/01-big-data-basics/index.qmd
+            href: docs/modules/01-big-data-basics.qmd
           - text: "2 · Parallel and Distributed Computing"
-            href: notebooks/02-functional-programming/index.qmd
+            href: docs/modules/02-functional-programming.qmd
           - text: "3 · Data from the Web"
-            href: notebooks/03-data-from-the-web/index.qmd
+            href: docs/modules/03-data-from-the-web.qmd
           - text: "4 · The Hadoop Ecosystem"
-            href: notebooks/04-hadoop-ecosystem/index.qmd
+            href: docs/modules/04-hadoop-ecosystem.qmd
           - text: "5 · Apache Spark Fundamentals"
-            href: notebooks/05-intro-to-spark/index.qmd
+            href: docs/modules/05-intro-to-spark.qmd
           - text: "6 · Spark DataFrames and Pipelines"
-            href: notebooks/06-spark-structured-apis/index.qmd
+            href: docs/modules/06-spark-structured-apis.qmd
           - text: "7 · Machine Learning with Spark"
-            href: notebooks/07-ml-with-spark/index.qmd
+            href: docs/modules/07-ml-with-spark.qmd
       - text: Setup
         menu:
           - text: Python environment setup
-            href: guides/python-environment.qmd
+            href: docs/guides/python-environment.qmd
           - text: Course datasets
-            href: guides/datasets.qmd
+            href: docs/guides/datasets.qmd
       - text: Resources
         href: resources.qmd
       - text: About
         href: about.qmd
       - text: Contribute
-        href: guides/contributing.md
+        href: docs/guides/contributing.md
     tools:
       - icon: github
         href: https://github.com/worldbank/BDA-with-Python
@@ -85,37 +87,39 @@ website:
       collapse-level: 1
       contents:
         - section: "0 · Python Foundations for Data Work"
-          href: notebooks/00-intro-to-python/index.qmd
+          href: docs/modules/00-intro-to-python.qmd
+          contents:
+            - notebooks/00-intro-to-python/00-check-setup.ipynb
         - section: "1 · Big Data Concepts and Platforms"
-          href: notebooks/01-big-data-basics/index.qmd
+          href: docs/modules/01-big-data-basics.qmd
         - section: "2 · Parallel and Distributed Computing"
-          href: notebooks/02-functional-programming/index.qmd
+          href: docs/modules/02-functional-programming.qmd
           contents:
             - notebooks/02-functional-programming/functional-programming.ipynb
             - notebooks/02-functional-programming/intro-to-parallelism-in-python.ipynb
         - section: "3 · Data from the Web"
-          href: notebooks/03-data-from-the-web/index.qmd
+          href: docs/modules/03-data-from-the-web.qmd
           contents:
             - notebooks/03-data-from-the-web/intro-to-apis.ipynb
             - notebooks/03-data-from-the-web/intro-to-web-scraping.ipynb
             - notebooks/03-data-from-the-web/wiki-pages.ipynb
         - section: "4 · The Hadoop Ecosystem"
-          href: notebooks/04-hadoop-ecosystem/index.qmd
+          href: docs/modules/04-hadoop-ecosystem.qmd
           contents:
-            - guides/hadoop-cluster.qmd
+            - docs/guides/hadoop-cluster.qmd
         - section: "5 · Apache Spark Fundamentals"
-          href: notebooks/05-intro-to-spark/index.qmd
+          href: docs/modules/05-intro-to-spark.qmd
           contents:
             - notebooks/05-intro-to-spark/hello-spark.ipynb
             - notebooks/05-intro-to-spark/introducing-spark-apis.ipynb
         - section: "6 · Spark DataFrames and Pipelines"
-          href: notebooks/06-spark-structured-apis/index.qmd
+          href: docs/modules/06-spark-structured-apis.qmd
           contents:
             - notebooks/06-spark-structured-apis/dataset-description-hh-data.ipynb
             - notebooks/06-spark-structured-apis/spark-structured-apis.ipynb
             - notebooks/06-spark-structured-apis/working-with-spark-dataframes.ipynb
         - section: "7 · Machine Learning with Spark"
-          href: notebooks/07-ml-with-spark/index.qmd
+          href: docs/modules/07-ml-with-spark.qmd
           contents:
             - notebooks/07-ml-with-spark/ml-with-large-datasets.ipynb
 
@@ -123,14 +127,14 @@ website:
       title: Setup
       style: docked
       contents:
-        - guides/python-environment.qmd
+        - docs/guides/python-environment.qmd
         - section: "Course datasets"
-          href: guides/datasets.qmd
+          href: docs/guides/datasets.qmd
           contents:
-            - guides/datasets/synthetic-cdrs.qmd
-            - guides/datasets/synthetic-cell-locs.qmd
-            - guides/datasets/activity-log-raw.qmd
-            - guides/datasets/hh-data-ml.qmd
+            - docs/guides/datasets/synthetic-cdrs.qmd
+            - docs/guides/datasets/synthetic-cell-locs.qmd
+            - docs/guides/datasets/activity-log-raw.qmd
+            - docs/guides/datasets/hh-data-ml.qmd
 
   page-footer:
     left: "Content © Dunstan Matekenya, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code [MIT](https://github.com/worldbank/BDA-with-Python/blob/main/LICENSE)."

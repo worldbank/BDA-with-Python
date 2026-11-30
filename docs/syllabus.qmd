@@ -1,5 +1,7 @@
 ---
 title: "Syllabus"
+aliases:
+  - ../syllabus.html
 sidebar: false
 ---
 
@@ -16,21 +18,21 @@ French slides / Diapositives en français: [Translated versions](https://worldba
 
 | Module | Topic | Slides | Notebooks |
 |:--|:--|:--|:--|
-| 0 | [Python Foundations for Data Work](notebooks/00-intro-to-python/index.qmd) | — | Coming soon |
-| 1 | [Big Data Concepts and Platforms](notebooks/01-big-data-basics/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MRItEdmQOM5M8erMHDxsgn7Q87UGnGoi/edit?usp=sharing) | — |
-| 2 | [Parallel and Distributed Computing](notebooks/02-functional-programming/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MS06NU7eB8-H0PoPKy5o1mP9ipC3oaLQ/edit?usp=sharing) | 2 |
-| 3 | [Data from the Web](notebooks/03-data-from-the-web/index.qmd) (optional, self-study) | [Slides](https://docs.google.com/presentation/d/1NTs8EcxknabeTcgOWSua1ziwa6-RdrO_/edit?usp=sharing) | 3 |
-| 4 | [The Hadoop Ecosystem](notebooks/04-hadoop-ecosystem/index.qmd) | [Slides](https://docs.google.com/presentation/d/1NZcc_HqFo97nrgSZJL67_EIt4WAvd6pz/edit?usp=sharing) | — |
-| 5 | [Apache Spark Fundamentals](notebooks/05-intro-to-spark/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MMsVoKdh57BJuC7zOF1OR1VpjE8Jg3XL/edit?usp=sharing) | 2 |
-| 6 | [Spark DataFrames and Pipelines](notebooks/06-spark-structured-apis/index.qmd) | [Slides](https://docs.google.com/presentation/d/1MOybfSeofcYoVW82oFiywLs1nulV_vPm/edit?usp=sharing) | 3 |
-| 7 | [Machine Learning with Spark](notebooks/07-ml-with-spark/index.qmd) | [Slides](https://docs.google.com/presentation/d/1NatQPcIn6MwhScUIrlOEfsG9UtfTnUlw/edit?usp=sharing) | 1 |
+| 0 | [Python Foundations for Data Work](modules/00-intro-to-python.qmd) | — | Coming soon |
+| 1 | [Big Data Concepts and Platforms](modules/01-big-data-basics.qmd) | [Slides](https://docs.google.com/presentation/d/1MRItEdmQOM5M8erMHDxsgn7Q87UGnGoi/edit?usp=sharing) | — |
+| 2 | [Parallel and Distributed Computing](modules/02-functional-programming.qmd) | [Slides](https://docs.google.com/presentation/d/1MS06NU7eB8-H0PoPKy5o1mP9ipC3oaLQ/edit?usp=sharing) | 2 |
+| 3 | [Data from the Web](modules/03-data-from-the-web.qmd) (optional, self-study) | [Slides](https://docs.google.com/presentation/d/1NTs8EcxknabeTcgOWSua1ziwa6-RdrO_/edit?usp=sharing) | 3 |
+| 4 | [The Hadoop Ecosystem](modules/04-hadoop-ecosystem.qmd) | [Slides](https://docs.google.com/presentation/d/1NZcc_HqFo97nrgSZJL67_EIt4WAvd6pz/edit?usp=sharing) | — |
+| 5 | [Apache Spark Fundamentals](modules/05-intro-to-spark.qmd) | [Slides](https://docs.google.com/presentation/d/1MMsVoKdh57BJuC7zOF1OR1VpjE8Jg3XL/edit?usp=sharing) | 2 |
+| 6 | [Spark DataFrames and Pipelines](modules/06-spark-structured-apis.qmd) | [Slides](https://docs.google.com/presentation/d/1MOybfSeofcYoVW82oFiywLs1nulV_vPm/edit?usp=sharing) | 3 |
+| 7 | [Machine Learning with Spark](modules/07-ml-with-spark.qmd) | [Slides](https://docs.google.com/presentation/d/1NatQPcIn6MwhScUIrlOEfsG9UtfTnUlw/edit?usp=sharing) | 1 |
 
 ## Prerequisites
 
 - **Data analysis experience** in any tool (SPSS, Stata, R, Excel or Python): you know how to
   clean, summarise and model a dataset.
 - **Some Python.** If you've mostly used SPSS or Stata, work through
-  [Module 0](notebooks/00-intro-to-python/index.qmd) before the course starts.
+  [Module 0](modules/00-intro-to-python.qmd) before the course starts.
 - **Basic command line use** (opening a terminal, running a command, changing folders) helps with setup.
 - **A laptop** that meets the requirements on the [Setup](guides/python-environment.qmd) page.
 

@@ -1,5 +1,7 @@
 ---
 title: "synthetic-cdrs: call detail records"
+aliases:
+  - ../../../guides/datasets/synthetic-cdrs.html
 ---
 
 Synthetic call detail records (CDRs): one row per call or SMS event. The data is simulated; it

@@ -1,5 +1,7 @@
 ---
 title: "Module 6: Spark DataFrames and Pipelines"
+aliases:
+  - ../../notebooks/06-spark-structured-apis/index.html
 ---
 
 ## Overview
@@ -20,9 +22,9 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow [Python environment setup](../../guides/python-environment.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../../notebooks/00-intro-to-python/00-check-setup.ipynb).
 
-**Prerequisites:** [Module 5](../05-intro-to-spark/index.qmd), especially transformations, actions and lazy evaluation. Experience with pandas or SQL helps.
+**Prerequisites:** [Module 5](05-intro-to-spark.qmd), especially transformations, actions and lazy evaluation. Experience with pandas or SQL helps.
 
 The exercises use the household dataset; see [`data/README.md`](https://github.com/worldbank/BDA-with-Python/blob/main/data/README.md) for how to get it.
 
@@ -37,7 +39,7 @@ The exercises use the household dataset; see [`data/README.md`](https://github.c
 ## Common error: Java version
 Spark notebooks fail with `UnsupportedClassVersionError` or `Java gateway process exited` when Java is
 missing or too old. PySpark 4 needs **Java 17 or later**. See
-[Python environment setup → Troubleshooting](../../guides/python-environment.qmd#troubleshooting).
+[Python environment setup → Troubleshooting](../guides/python-environment.qmd#troubleshooting).
 :::
 
 ::: {.nb-grid}
@@ -45,7 +47,7 @@ missing or too old. PySpark 4 needs **Java 17 or later**. See
 ### Description of the Household Dataset
 The census-style household dataset used in this module's exercises.
 
-[View](dataset-description-hh-data.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/06-spark-structured-apis/dataset-description-hh-data.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/06-spark-structured-apis/dataset-description-hh-data.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/06-spark-structured-apis/dataset-description-hh-data.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
@@ -54,7 +56,7 @@ The census-style household dataset used in this module's exercises.
 ### Spark Structured APIs
 Create DataFrames, define schemas, and compare loading with and without a schema.
 
-[View](spark-structured-apis.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/06-spark-structured-apis/spark-structured-apis.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/06-spark-structured-apis/spark-structured-apis.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/06-spark-structured-apis/spark-structured-apis.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
@@ -63,7 +65,7 @@ Create DataFrames, define schemas, and compare loading with and without a schema
 ### Working with Spark DataFrames
 Schemas, manipulating columns, filtering, grouping, user-defined functions, and converting to pandas and RDDs.
 
-[View](working-with-spark-dataframes.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/06-spark-structured-apis/working-with-spark-dataframes.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/06-spark-structured-apis/working-with-spark-dataframes.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/06-spark-structured-apis/working-with-spark-dataframes.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::

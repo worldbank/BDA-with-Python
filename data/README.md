@@ -1,6 +1,6 @@
 # Datasets
 
-The datasets are not stored in this repository. See the **[Course datasets](https://worldbank.github.io/BDA-with-Python/guides/datasets.html)**
+The datasets are not stored in this repository. See the **[Course datasets](https://worldbank.github.io/BDA-with-Python/docs/guides/datasets.html)**
 page on the course website for where to get them (USB drive on Day 1), how to copy them, and a
 description of each file and its columns.
 

@@ -1,5 +1,7 @@
 ---
 title: "Module 0: Python Foundations for Data Work"
+aliases:
+  - ../../notebooks/00-intro-to-python/index.html
 ---
 
 ::: {.callout-note}
@@ -25,7 +27,7 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Install the course environment by following the [Python environment setup](../../guides/python-environment.qmd).
+Install the course environment by following the [Python environment setup](../guides/python-environment.qmd).
 
 **Prerequisites:** none in Python. You should already be comfortable with data analysis in another tool, such as SPSS, Stata, R or Excel.
 

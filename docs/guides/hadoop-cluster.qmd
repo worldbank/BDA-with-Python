@@ -1,8 +1,9 @@
 ---
 title: "Hadoop cluster (Google Cloud Dataproc)"
 aliases:
-  - ../hadoop-sandbox-setup.html
-  - hadoop-sandbox-setup.html
+  - ../../guides/hadoop-cluster.html
+  - ../../hadoop-sandbox-setup.html
+  - ../../guides/hadoop-sandbox-setup.html
 ---
 
 ## What it is

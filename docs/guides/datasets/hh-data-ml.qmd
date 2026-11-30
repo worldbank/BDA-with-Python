@@ -1,5 +1,7 @@
 ---
 title: "hh-data-ml: census microdata subset"
+aliases:
+  - ../../../guides/datasets/hh-data-ml.html
 ---
 
 A subset of population and housing census microdata from an unnamed country (not identified for
@@ -54,7 +56,7 @@ share it, copy it elsewhere or try to identify any person or household.
 | 26 | `change_log` | text | Metadata: when the file was last changed; not a variable |
 
 Column descriptions come from the notebook
-[Description of the Household Dataset](../../notebooks/06-spark-structured-apis/dataset-description-hh-data.ipynb).
+[Description of the Household Dataset](../../../notebooks/06-spark-structured-apis/dataset-description-hh-data.ipynb).
 
 ## Notes
 

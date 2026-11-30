@@ -21,11 +21,11 @@ This repository holds the source files for the website.
 
 ## Setting up your computer
 
-Follow the **[setup guide](https://worldbank.github.io/BDA-with-Python/guides/python-environment.html)**
+Follow the **[setup guide](https://worldbank.github.io/BDA-with-Python/docs/guides/python-environment.html)**
 on the website. It starts from scratch (you don't need Python installed already), and a single step
 installs everything the course needs: **Python, Jupyter, Java and PySpark**. You don't need to
 install PySpark separately. The Module 4 Hadoop labs run on a shared
-[cluster in Google Cloud](https://worldbank.github.io/BDA-with-Python/guides/hadoop-cluster.html), so there is nothing extra to install.
+[cluster in Google Cloud](https://worldbank.github.io/BDA-with-Python/docs/guides/hadoop-cluster.html), so there is nothing extra to install.
 
 <details>
 <summary><b>Already use conda (Anaconda or Miniforge)?</b> Short version</summary>
@@ -38,14 +38,14 @@ conda activate bda
 jupyter lab
 ```
 
-Then open `guides/check-setup.ipynb` and run all cells to confirm everything, including Spark, works.
+Then open `notebooks/00-intro-to-python/00-check-setup.ipynb` and run all cells to confirm everything, including Spark, works.
 
 </details>
 
 ## Contributing
 
 Instructors and contributors: see the
-[contributing guide](https://worldbank.github.io/BDA-with-Python/guides/contributing.html).
+[contributing guide](https://worldbank.github.io/BDA-with-Python/docs/guides/contributing.html).
 The website is built with [Quarto](https://quarto.org) and published automatically when changes are
 merged into `main`.
 

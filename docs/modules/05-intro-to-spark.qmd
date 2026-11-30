@@ -1,5 +1,7 @@
 ---
 title: "Module 5: Apache Spark Fundamentals"
+aliases:
+  - ../../notebooks/05-intro-to-spark/index.html
 ---
 
 ## Overview
@@ -20,9 +22,9 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow [Python environment setup](../../guides/python-environment.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../../notebooks/00-intro-to-python/00-check-setup.ipynb).
 
-**Prerequisites:** `map`, `filter`, `reduce` and `lambda` from [Module 2](../02-functional-programming/index.qmd), and MapReduce from [Module 4](../04-hadoop-ecosystem/index.qmd).
+**Prerequisites:** `map`, `filter`, `reduce` and `lambda` from [Module 2](02-functional-programming.qmd), and MapReduce from [Module 4](04-hadoop-ecosystem.qmd).
 
 ## Lecture slides
 
@@ -35,7 +37,7 @@ Make sure PySpark works on your machine: follow [Python environment setup](../..
 ## Common error: Java version
 Spark notebooks fail with `UnsupportedClassVersionError` or `Java gateway process exited` when Java is
 missing or too old. PySpark 4 needs **Java 17 or later**. See
-[Python environment setup → Troubleshooting](../../guides/python-environment.qmd#troubleshooting).
+[Python environment setup → Troubleshooting](../guides/python-environment.qmd#troubleshooting).
 :::
 
 ::: {.nb-grid}
@@ -43,7 +45,7 @@ missing or too old. PySpark 4 needs **Java 17 or later**. See
 ### Hello Spark
 Build a `SparkSession`, read a large CSV, and compare running times with pandas.
 
-[View](hello-spark.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/05-intro-to-spark/hello-spark.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/05-intro-to-spark/hello-spark.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/05-intro-to-spark/hello-spark.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
@@ -52,7 +54,7 @@ Build a `SparkSession`, read a large CSV, and compare running times with pandas.
 ### Spark APIs
 The RDD and DataFrame APIs, including a word-count example.
 
-[View](introducing-spark-apis.ipynb){.btn .btn-sm .btn-primary}
+[View](../../notebooks/05-intro-to-spark/introducing-spark-apis.ipynb){.btn .btn-sm .btn-primary}
 [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/05-intro-to-spark/introducing-spark-apis.ipynb){.btn .btn-sm .btn-outline-secondary}
 [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/05-intro-to-spark/introducing-spark-apis.ipynb){.btn .btn-sm .btn-outline-secondary}
 :::
