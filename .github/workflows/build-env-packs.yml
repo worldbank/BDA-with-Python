@@ -4,13 +4,19 @@ name: Build environment packs
 # system and packs it with conda-pack, so participants with slow or no
 # internet can install it from the USB drive. Each pack is smoke-tested by
 # unpacking it into a fresh folder, then uploaded as a workflow artifact.
+# Pushing a tag named env-packs-* also publishes the packs as a GitHub
+# Release with that tag (after all smoke tests pass).
 on:
   workflow_dispatch:
-  # Also rebuild when the environment or this workflow changes
   push:
+    # Rebuild when the environment or this workflow changes (any branch)
+    branches: ['**']
     paths:
       - environment.yml
       - .github/workflows/build-env-packs.yml
+    # Build and publish a release, e.g. git tag env-packs-2026-11 && git push origin env-packs-2026-11
+    # (path filters don't apply to tag pushes)
+    tags: ['env-packs-*']
 
 permissions:
   contents: read
@@ -33,7 +39,7 @@ jobs:
           - os: macos-latest      # Apple Silicon
             name: macos-arm64
             ext: tar.gz
-          - os: macos-13          # Intel
+          - os: macos-15-intel    # Intel (macos-13 runners are retired)
             name: macos-intel
             ext: tar.gz
     env:
@@ -46,8 +52,10 @@ jobs:
         uses: conda-incubator/setup-miniconda@v3
         with:
           miniforge-version: latest
-          auto-activate-base: true
+          auto-activate: true
           activate-environment: ""
+          # Only conda-forge: Anaconda's defaults channel needs a paid licence for large organisations
+          conda-remove-defaults: "true"
 
       - name: Create the course environment
         shell: bash -el {0}
@@ -55,13 +63,14 @@ jobs:
           conda env create -f environment.yml
           conda install -y -n base -c conda-forge conda-pack
 
+      # conda-pack's own command: recent conda (26+) no longer runs it as `conda pack`
       - name: Pack the environment
         shell: bash -el {0}
         run: |
           if [ "${{ matrix.ext }}" = "zip" ]; then
-            conda pack -n bda -o "$PACK" --format zip
+            conda-pack -n bda -o "$PACK" --format zip
           else
-            conda pack -n bda -o "$PACK"
+            conda-pack -n bda -o "$PACK"
           fi
           ls -l "$PACK"
 
@@ -97,3 +106,37 @@ jobs:
           path: ${{ env.PACK }}
           compression-level: 0   # already compressed
           if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: pack          # runs only if all four packs built and passed their smoke tests
+    if: startsWith(github.ref, 'refs/tags/env-packs-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packs
+          merge-multiple: true
+
+      - name: Check each pack is under 2 GB
+        run: |
+          ls -l packs
+          for f in packs/*; do
+            size=$(stat -c%s "$f")
+            echo "$f: $size bytes"
+            if [ "$size" -ge 2000000000 ]; then
+              echo "::error::$f is $size bytes, over the 2 GB limit"
+              exit 1
+            fi
+          done
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" packs/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Course environment packs ($GITHUB_REF_NAME)" \
+            --notes "Ready-made copies of the course conda environment (environment.yml) for installing without internet. Built and smoke-tested by the Build environment packs workflow. See Install from the USB drive in the Python environment setup guide."
