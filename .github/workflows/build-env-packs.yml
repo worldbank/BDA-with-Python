@@ -1,0 +1,99 @@
+name: Build environment packs
+
+# Builds the course conda environment (environment.yml) on each operating
+# system and packs it with conda-pack, so participants with slow or no
+# internet can install it from the USB drive. Each pack is smoke-tested by
+# unpacking it into a fresh folder, then uploaded as a workflow artifact.
+on:
+  workflow_dispatch:
+  # Also rebuild when the environment or this workflow changes
+  push:
+    paths:
+      - environment.yml
+      - .github/workflows/build-env-packs.yml
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    name: Pack (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows-x64
+            ext: zip
+          - os: ubuntu-latest
+            name: linux-x64
+            ext: tar.gz
+          - os: macos-latest      # Apple Silicon
+            name: macos-arm64
+            ext: tar.gz
+          - os: macos-13          # Intel
+            name: macos-intel
+            ext: tar.gz
+    env:
+      PACK: bda-env-${{ matrix.name }}.${{ matrix.ext }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Miniforge
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          auto-activate-base: true
+          activate-environment: ""
+
+      - name: Create the course environment
+        shell: bash -el {0}
+        run: |
+          conda env create -f environment.yml
+          conda install -y -n base -c conda-forge conda-pack
+
+      - name: Pack the environment
+        shell: bash -el {0}
+        run: |
+          if [ "${{ matrix.ext }}" = "zip" ]; then
+            conda pack -n bda -o "$PACK" --format zip
+          else
+            conda pack -n bda -o "$PACK"
+          fi
+          ls -l "$PACK"
+
+      # Smoke test: unpack into a fresh folder, outside the Miniforge install
+      - name: Smoke test (macOS / Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/unpacked"
+          tar -xzf "$PACK" -C "$RUNNER_TEMP/unpacked"
+          source "$RUNNER_TEMP/unpacked/bin/activate"
+          conda-unpack
+          which python java
+          python -c "import pyspark; print(pyspark.__version__)"
+          java -version
+
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          mkdir "%RUNNER_TEMP%\unpacked" || exit /b 1
+          tar -xf "%PACK%" -C "%RUNNER_TEMP%\unpacked" || exit /b 1
+          call "%RUNNER_TEMP%\unpacked\Scripts\activate.bat" || exit /b 1
+          conda-unpack || exit /b 1
+          where python java
+          python -c "import pyspark; print(pyspark.__version__)" || exit /b 1
+          java -version || exit /b 1
+
+      - name: Upload the pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: bda-env-${{ matrix.name }}
+          path: ${{ env.PACK }}
+          compression-level: 0   # already compressed
+          if-no-files-found: error
