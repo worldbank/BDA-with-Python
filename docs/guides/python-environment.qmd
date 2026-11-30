@@ -410,8 +410,9 @@ installation, so don't skip it.
 
 ### 6a. Run the check-setup notebook in VS Code (recommended) {#test-your-installation}
 
-1. In VS Code, with the course folder open (Step 5), open **`guides`** then **`check-setup.ipynb`**
-   in the Explorer on the left ([view it on this site](check-setup.ipynb)).
+1. In VS Code, with the course folder open (Step 5), open **`notebooks`** → **`00-intro-to-python`** →
+   **`00-check-setup.ipynb`** in the Explorer on the left
+   ([view it on this site](../../notebooks/00-intro-to-python/00-check-setup.ipynb)).
 2. Check that the kernel name in the top right shows **`bda`**. If not, click it and choose
    **Python Environments → bda**.
 3. Click **Run All** at the top of the notebook. Running everything takes a minute or two.
@@ -434,7 +435,8 @@ one-line fix.
    ```
 
    A browser tab opens. Keep the terminal open while you work; closing it stops Jupyter.
-2. In the file list on the left, open **`guides`** then **`check-setup.ipynb`**.
+2. In the file list on the left, open **`notebooks`** → **`00-intro-to-python`** →
+   **`00-check-setup.ipynb`**.
 3. Check that the kernel name in the top right says **Python 3 (ipykernel)**.
 4. Choose **Run → Run All Cells**.
 

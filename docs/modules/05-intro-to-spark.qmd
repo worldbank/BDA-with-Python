@@ -22,7 +22,7 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../../notebooks/00-intro-to-python/00-check-setup.ipynb).
 
 **Prerequisites:** `map`, `filter`, `reduce` and `lambda` from [Module 2](02-functional-programming.qmd), and MapReduce from [Module 4](04-hadoop-ecosystem.qmd).
 

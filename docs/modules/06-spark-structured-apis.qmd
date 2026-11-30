@@ -22,7 +22,7 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../../notebooks/00-intro-to-python/00-check-setup.ipynb).
 
 **Prerequisites:** [Module 5](05-intro-to-spark.qmd), especially transformations, actions and lazy evaluation. Experience with pandas or SQL helps.
 

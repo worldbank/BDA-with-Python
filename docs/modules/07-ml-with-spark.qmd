@@ -22,7 +22,7 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../guides/python-environment.qmd) and run the [check-setup notebook](../../notebooks/00-intro-to-python/00-check-setup.ipynb).
 
 **Prerequisites:** [Module 6](06-spark-structured-apis.qmd) (Spark DataFrames), and basic machine learning: training and test sets, fitting and evaluating a model in scikit-learn.
 

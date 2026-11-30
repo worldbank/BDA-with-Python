@@ -76,7 +76,7 @@ core syntax, data structures, functions, and working with data in pandas.
 
 ## 3. Update the module page
 
-Edit the module's `index.qmd`, here `notebooks/00-intro-to-python/index.qmd`:
+Edit the module's page in `docs/modules/`, here `docs/modules/00-intro-to-python.qmd`:
 
 1. **Delete** the "Notebooks coming soon" callout at the top, if there is one.
 2. **Add a card for your notebook** to the "Hands-on" section, using the same layout as the other
@@ -90,7 +90,7 @@ Edit the module's `index.qmd`, here `notebooks/00-intro-to-python/index.qmd`:
    ### Introduction to Python
    Core syntax, data structures, functions and a first look at pandas.
 
-   [View](intro-to-python.ipynb){.btn .btn-sm .btn-primary}
+   [View](../../notebooks/00-intro-to-python/intro-to-python.ipynb){.btn .btn-sm .btn-primary}
    [Open in Colab](https://colab.research.google.com/github/worldbank/BDA-with-Python/blob/main/notebooks/00-intro-to-python/intro-to-python.ipynb){.btn .btn-sm .btn-outline-secondary}
    [Download](https://github.com/worldbank/BDA-with-Python/raw/main/notebooks/00-intro-to-python/intro-to-python.ipynb){.btn .btn-sm .btn-outline-secondary}
    :::
@@ -105,13 +105,15 @@ Edit the module's `index.qmd`, here `notebooks/00-intro-to-python/index.qmd`:
 
 ## 4. Add the notebook to the sidebar
 
-In `_quarto.yml`, find the sidebar entry for the module. If it has no `contents:` list yet (as
-Module 0 doesn't), add one, the same way Modules 2–7 do:
+In `_quarto.yml`, find the sidebar entry for the module and add your notebook to its `contents:`
+list (add the list if the module doesn't have one yet). For Module 0, the check-setup notebook is
+already there:
 
 ```yaml
         - section: "0 · Python Foundations for Data Work"
-          href: notebooks/00-intro-to-python/index.qmd
+          href: docs/modules/00-intro-to-python.qmd
           contents:
+            - notebooks/00-intro-to-python/00-check-setup.ipynb
             - notebooks/00-intro-to-python/intro-to-python.ipynb
 ```
 
@@ -135,7 +137,7 @@ That command should print nothing.
 ## 6. Commit, push and open a pull request
 
 ```bash
-git add notebooks/00-intro-to-python _quarto.yml data/README.md
+git add notebooks/00-intro-to-python docs/modules/00-intro-to-python.qmd _quarto.yml data/README.md
 git status                      # check that only your intended files are staged
 git commit -m "Add Introduction to Python notebook (Module 0)"
 git push -u origin add-intro-to-python
