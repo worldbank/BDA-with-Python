@@ -63,16 +63,10 @@ website:
             href: notebooks/07-ml-with-spark/index.qmd
       - text: Setup
         menu:
-          - text: Setup guide
-            href: guides/software-setup.qmd
+          - text: Python environment setup
+            href: guides/python-environment.qmd
           - text: Course datasets
             href: guides/datasets.qmd
-          - text: "PySpark: test and troubleshoot"
-            href: guides/pyspark-setup.qmd
-          - text: Hadoop cluster (Module 4)
-            href: guides/hadoop-cluster.qmd
-          - text: Check your setup (notebook)
-            href: guides/check-setup.ipynb
       - text: Resources
         href: resources.qmd
       - text: About
@@ -107,6 +101,8 @@ website:
             - notebooks/03-data-from-the-web/wiki-pages.ipynb
         - section: "4 · The Hadoop Ecosystem"
           href: notebooks/04-hadoop-ecosystem/index.qmd
+          contents:
+            - guides/hadoop-cluster.qmd
         - section: "5 · Apache Spark Fundamentals"
           href: notebooks/05-intro-to-spark/index.qmd
           contents:
@@ -127,7 +123,7 @@ website:
       title: Setup
       style: docked
       contents:
-        - guides/software-setup.qmd
+        - guides/python-environment.qmd
         - section: "Course datasets"
           href: guides/datasets.qmd
           contents:
@@ -135,9 +131,6 @@ website:
             - guides/datasets/synthetic-cell-locs.qmd
             - guides/datasets/activity-log-raw.qmd
             - guides/datasets/hh-data-ml.qmd
-        - guides/pyspark-setup.qmd
-        - guides/hadoop-cluster.qmd
-        - guides/check-setup.ipynb
 
   page-footer:
     left: "Content © Dunstan Matekenya, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code [MIT](https://github.com/worldbank/BDA-with-Python/blob/main/LICENSE)."

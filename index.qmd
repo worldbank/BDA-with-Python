@@ -24,7 +24,7 @@ parallel and distributed processing, distributed storage with Hadoop, and data p
 machine learning with Apache Spark, all in Python.
 
 [Start with the syllabus](syllabus.qmd){.btn .btn-primary}
-[Set up your computer](guides/software-setup.qmd){.btn .btn-outline-primary}
+[Set up your computer](guides/python-environment.qmd){.btn .btn-outline-primary}
 :::
 :::
 

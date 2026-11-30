@@ -21,7 +21,7 @@ This repository holds the source files for the website.
 
 ## Setting up your computer
 
-Follow the **[setup guide](https://worldbank.github.io/BDA-with-Python/guides/software-setup.html)**
+Follow the **[setup guide](https://worldbank.github.io/BDA-with-Python/guides/python-environment.html)**
 on the website. It starts from scratch (you don't need Python installed already), and a single step
 installs everything the course needs: **Python, Jupyter, Java and PySpark**. You don't need to
 install PySpark separately. The Module 4 Hadoop labs run on a shared

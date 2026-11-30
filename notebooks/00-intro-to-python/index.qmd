@@ -25,7 +25,7 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Install the course environment by following the [Setup guide](../../guides/software-setup.qmd).
+Install the course environment by following the [Python environment setup](../../guides/python-environment.qmd).
 
 **Prerequisites:** none in Python. You should already be comfortable with data analysis in another tool, such as SPSS, Stata, R or Excel.
 

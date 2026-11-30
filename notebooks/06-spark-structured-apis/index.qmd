@@ -20,7 +20,7 @@ By the end of this module, you should be able to:
 
 ## Before class
 
-Make sure PySpark works on your machine: follow the [Setup guide](../../guides/software-setup.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
+Make sure PySpark works on your machine: follow [Python environment setup](../../guides/python-environment.qmd) and run the [check-setup notebook](../../guides/check-setup.ipynb).
 
 **Prerequisites:** [Module 5](../05-intro-to-spark/index.qmd), especially transformations, actions and lazy evaluation. Experience with pandas or SQL helps.
 
@@ -37,7 +37,7 @@ The exercises use the household dataset; see [`data/README.md`](https://github.c
 ## Common error: Java version
 Spark notebooks fail with `UnsupportedClassVersionError` or `Java gateway process exited` when Java is
 missing or too old. PySpark 4 needs **Java 17 or later**. See
-[PySpark: test and troubleshoot → Troubleshooting](../../guides/pyspark-setup.qmd#troubleshooting).
+[Python environment setup → Troubleshooting](../../guides/python-environment.qmd#troubleshooting).
 :::
 
 ::: {.nb-grid}
