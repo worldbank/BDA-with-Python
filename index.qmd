@@ -23,7 +23,7 @@ A practical course on working with data that is too big or too complex for your 
 parallel and distributed processing, distributed storage with Hadoop, and data processing and
 machine learning with Apache Spark, all in Python.
 
-[Start with the syllabus](syllabus.qmd){.btn .btn-primary}
+[Start with the syllabus](docs/syllabus.qmd){.btn .btn-primary}
 [Set up your computer](docs/guides/python-environment.qmd){.btn .btn-outline-primary}
 :::
 :::
