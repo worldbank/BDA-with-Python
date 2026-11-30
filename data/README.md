@@ -22,10 +22,10 @@ in place.
 | Path | Used in | Source |
 |:--|:--|:--|
 | `data/raw/hh_data.txt` | 05 `introducing-spark-apis`, 06 `working-with-spark-dataframes` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
-| `data/raw/hh_data_ml.csv` | 06 `dataset-description-hh-data` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
+| `data/raw/hh-data-ml.csv` | 06 `dataset-description-hh-data` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
 | `data/raw/activity_log_raw.csv` | 02 `intro-to-parallelism-in-python`, 05 `hello-spark`, 05 `introducing-spark-apis`, 06 `spark-structured-apis`, 06 `working-with-spark-dataframes` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
-| `data/raw/simulated_cdrs/` | 02 `intro-to-parallelism-in-python`, 05 `hello-spark` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
-| `data/raw/simulated_locs.csv` | 05 `hello-spark` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
+| `data/raw/synthetic-cdrs/` | 02 `intro-to-parallelism-in-python`, 05 `hello-spark` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
+| `data/raw/synthetic-cell-locs.csv` | 05 `hello-spark` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
 | `data/raw/word_count_files/` | 05 `introducing-spark-apis` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) (any folder of plain-text files works) |
 | `data/raw/city.list.json` | 03 `intro-to-apis`, 06 `spark-structured-apis`, 06 `working-with-spark-dataframes` | [OpenWeather bulk download](https://bulk.openweathermap.org/sample/city.list.json.gz) (unzip it) |
 | `data/raw/ISO-country-list.csv` | 03 `wiki-pages` | [Course data folder](https://drive.google.com/drive/folders/1oolW87hBkZRFBR64pEygC_urCtD1FiPP?usp=sharing) |
