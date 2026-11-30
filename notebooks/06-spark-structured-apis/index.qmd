@@ -1,5 +1,5 @@
 ---
-title: "Module 6: Spark Structured APIs"
+title: "Module 6: Spark DataFrames and Pipelines"
 ---
 
 ## Overview

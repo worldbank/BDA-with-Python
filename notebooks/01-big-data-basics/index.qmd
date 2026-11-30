@@ -1,5 +1,5 @@
 ---
-title: "Module 1: Big Data Basics"
+title: "Module 1: Big Data Concepts and Platforms"
 ---
 
 ::: {.callout-note}

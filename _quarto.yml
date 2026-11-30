@@ -46,17 +46,17 @@ website:
         menu:
           - text: "0 · Python Foundations for Data Work"
             href: notebooks/00-intro-to-python/index.qmd
-          - text: "1 · Big Data Basics"
+          - text: "1 · Big Data Concepts and Platforms"
             href: notebooks/01-big-data-basics/index.qmd
-          - text: "2 · Functional Programming & Parallelism"
+          - text: "2 · Parallel and Distributed Computing"
             href: notebooks/02-functional-programming/index.qmd
           - text: "3 · Data from the Web"
             href: notebooks/03-data-from-the-web/index.qmd
           - text: "4 · The Hadoop Ecosystem"
             href: notebooks/04-hadoop-ecosystem/index.qmd
-          - text: "5 · Introduction to Apache Spark"
+          - text: "5 · Apache Spark Fundamentals"
             href: notebooks/05-intro-to-spark/index.qmd
-          - text: "6 · Spark Structured APIs"
+          - text: "6 · Spark DataFrames and Pipelines"
             href: notebooks/06-spark-structured-apis/index.qmd
           - text: "7 · Machine Learning with Spark"
             href: notebooks/07-ml-with-spark/index.qmd
@@ -89,9 +89,9 @@ website:
       contents:
         - section: "0 · Python Foundations for Data Work"
           href: notebooks/00-intro-to-python/index.qmd
-        - section: "1 · Big Data Basics"
+        - section: "1 · Big Data Concepts and Platforms"
           href: notebooks/01-big-data-basics/index.qmd
-        - section: "2 · Functional Programming & Parallelism"
+        - section: "2 · Parallel and Distributed Computing"
           href: notebooks/02-functional-programming/index.qmd
           contents:
             - notebooks/02-functional-programming/functional-programming.ipynb
@@ -104,12 +104,12 @@ website:
             - notebooks/03-data-from-the-web/wiki-pages.ipynb
         - section: "4 · The Hadoop Ecosystem"
           href: notebooks/04-hadoop-ecosystem/index.qmd
-        - section: "5 · Introduction to Apache Spark"
+        - section: "5 · Apache Spark Fundamentals"
           href: notebooks/05-intro-to-spark/index.qmd
           contents:
             - notebooks/05-intro-to-spark/hello-spark.ipynb
             - notebooks/05-intro-to-spark/introducing-spark-apis.ipynb
-        - section: "6 · Spark Structured APIs"
+        - section: "6 · Spark DataFrames and Pipelines"
           href: notebooks/06-spark-structured-apis/index.qmd
           contents:
             - notebooks/06-spark-structured-apis/dataset-description-hh-data.ipynb
