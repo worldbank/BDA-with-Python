@@ -69,7 +69,7 @@ For example, a locked-down work laptop. Run the notebooks in your browser with G
 Everything in this course works on normal Windows. If you're comfortable with Linux, you can instead
 use [WSL2](https://learn.microsoft.com/windows/wsl/install) (Ubuntu inside Windows, needs admin
 rights to install), where Spark runs a little more smoothly and writing files from Spark needs no
-[extra step](#windows-winutils). If you do, follow the **Linux** instructions below
+[extra step](#windows-spark). If you do, follow the **Linux** instructions below
 inside your Ubuntu terminal.
 :::
 
@@ -406,6 +406,7 @@ Need another package later? With the environment active, run
 ## Step 5: Windows only: set up Spark for Windows {#windows-spark}
 
 []{#step-5}
+[]{#windows-winutils}
 
 Spark on Windows needs two small helper files (`winutils.exe` and `hadoop.dll`) and a few settings so
 that VS Code, JupyterLab and the terminal all find Java and Spark. You do this once, and it doesn't
@@ -627,18 +628,13 @@ Then find your error message:
 | `JAVA_HOME is not set` / `Java gateway process exited before sending its port number` | Java missing, or `JAVA_HOME` not set | Use the course environment (`conda activate bda`, then start Jupyter), or [install Java manually](#manual-java). Open a new terminal. |
 | `UnsupportedClassVersionError` / `class file version 61.0` | Java too old (8 or 11) | Use the course environment, or install Java 17 and point `JAVA_HOME` to it. Check with `java -version`. |
 | Works in a terminal but not in a notebook | The notebook uses a different kernel/environment | In VS Code, click the kernel name (top right) and choose **Python Environments → bda**. In JupyterLab, choose the kernel from the `bda` environment, or start `jupyter lab` *after* `conda activate bda`. |
-| Windows: `HADOOP_HOME and hadoop.home.dir are unset`, `winutils.exe`, `NativeIO$Windows` | Missing Hadoop helper files | See [Windows: extra step for writing files](#windows-winutils), or use WSL2. |
+| Windows: `HADOOP_HOME and hadoop.home.dir are unset`, `winutils.exe`, `NativeIO$Windows` | Missing Hadoop helper files | Do [Step 5](#windows-spark), or use WSL2. |
+| `WinError 2` / "The specified file cannot be found" when starting Spark | Step 5 not done (or done before reopening VS Code) | Run [Step 5](#windows-spark), then close and reopen VS Code. |
+| `UnsatisfiedLinkError … NativeIO$Windows.access0` | `hadoop.dll` missing or blocked | Run [Step 5](#windows-spark) again; install the Visual C++ Redistributable (x64). |
 | `Python worker failed to connect back` (Windows) | Spark picks a different Python | Set `PYSPARK_PYTHON=python` in your environment variables, or use WSL2. |
 | `Address already in use` / Spark UI on port 4041 | Another Spark session is still running | Run `spark.stop()` in the other notebook, or restart its kernel. |
 | `OutOfMemoryError: Java heap space` | Default driver memory is too small for the data | Add `.config("spark.driver.memory", "4g")` to the `SparkSession.builder`. |
 | Paths with spaces or non-English characters fail | Spark/Hadoop path handling | Keep the course folder in a simple path, e.g. `C:\bda` or `~/bda`. |
-
-### Windows: extra step for writing files {#windows-winutils}
-
-On native Windows (not WSL2), Spark can *read* files, but *writing* them (CSV, Parquet, saved models) fails with errors mentioning `HADOOP_HOME`, `winutils.exe` or `NativeIO`. Spark needs two Hadoop helper files on Windows. Either:
-
-- **Use WSL2 instead** (recommended; it avoids this entirely), or
-- Get `winutils.exe` and `hadoop.dll` for Hadoop 3 from the course Google Drive folder, put them in `C:\hadoop\bin`, set `HADOOP_HOME=C:\hadoop`, and add `%HADOOP_HOME%\bin` to `Path`.
 
 Still stuck? Open an issue on the [course repo](https://github.com/worldbank/BDA-with-Python/issues) with your operating system, the command you ran, `java -version` output, and the full error message.
 
