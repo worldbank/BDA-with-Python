@@ -203,6 +203,12 @@ If your internet connection is slow, install the course environment from the USB
 downloading it. The drive's `installers/` folder has a ready-made copy of the environment for each
 operating system (`bda-env-<os>`).
 
+**No USB drive? Download your pack:**
+[Windows](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-windows-x64.zip) ·
+[macOS (Apple silicon)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-macos-arm64.tar.gz) ·
+[macOS (Intel)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-macos-intel.tar.gz) ·
+[Linux](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-linux-x64.tar.gz).
+
 ::: {.callout-important}
 ## This replaces `conda env create`
 Installing from the USB drive replaces Step 4 (`conda env create -f environment.yml`). Do one or the
@@ -721,7 +727,7 @@ dependencies:
   - pyspark>=4.0,<5
   - jupyterlab
   - notebook
-  - pandas
+  - pandas<3
   - numpy
   - pyarrow
   - matplotlib
