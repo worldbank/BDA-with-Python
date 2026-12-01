@@ -42,7 +42,7 @@ You've never installed Python, or you're not sure. Follow every step, starting w
 
 ::: {.nb-card}
 ### Already have Anaconda or Miniforge
-You already use conda. Check it works in Step 2, then continue from Step 3.
+Already have Miniforge? Continue from Step 3. If you have Anaconda, install Miniforge too (Step 2).
 
 [Go to Step 2](#step-2){.btn .btn-sm .btn-primary}
 :::
@@ -123,17 +123,19 @@ distributions.
 **conda** installs Python and packages and keeps each project's packages in a separate
 *environment*.
 
-**First, check whether you already have it.** Open Anaconda Prompt or Miniforge Prompt
-(Windows) or Terminal (macOS/Linux) and run:
+**We recommend installing Miniforge even if you already have Anaconda.** It uses only the free
+conda-forge channel, avoids the very slow "Solving environment" problem, and the rest of this guide
+assumes its folder (`miniforge3`).
 
-```bash
-conda --version
-```
+Install **[Miniforge](https://conda-forge.org/download/)**, a small, free conda installer, as shown
+below.
 
-- **It prints a version number** (for example `conda 25.x`): you already have conda, from
-  Anaconda or Miniforge. **Skip to [Step 3](#step-3).** You don't need to install anything else.
-- **It says "not found" or "not recognized":** install
-  **[Miniforge](https://conda-forge.org/download/)**, a small, free conda installer, as shown below.
+::: {.callout-note collapse="true"}
+## Already have Anaconda?
+- **Windows:** both can be installed; use **Miniforge Prompt** (not Anaconda Prompt) for the course.
+- **macOS/Linux:** answer **yes** to "initialize conda"; Miniforge then becomes the default conda in
+  new terminals.
+:::
 
 ::: {.callout-tip collapse="true"}
 ## Slow internet? Use the USB drive
