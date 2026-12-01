@@ -510,18 +510,28 @@ USB drive. Copy the one for your computer and run it as described below.
    - **Windows:** choose the **User Installer**; it doesn't need admin rights. Accept the defaults.
    - **macOS:** open the downloaded file and drag **Visual Studio Code** into **Applications**.
    - **Linux:** install the `.deb` or `.rpm` package for your distribution.
-2. **Install the Python and Jupyter extensions.** In VS Code, open the **Extensions** view
-   (**Ctrl+Shift+X** on Windows and Linux, **Cmd+Shift+X** on macOS), search for **Python** and
-   install it, then search for **Jupyter** and install it. Both are published by **Microsoft**.
-3. **Open the course folder:** **File → Open Folder**, then choose your course folder (`C:\bda` or
-   `~/bda`).
-4. **Select the `bda` environment as the Python interpreter.** Press **Ctrl+Shift+P** (**Cmd+Shift+P**
-   on macOS), type **Python: Select Interpreter**, and choose the one with `bda` in its name.
-5. **Select `bda` as the notebook kernel.** When you open a notebook, click **Select Kernel** in the
-   top right, choose **Python Environments**, then `bda`. VS Code remembers this for the folder.
 
-If `bda` doesn't appear in the list, close and reopen VS Code after creating the environment
-(Step 4).
+   **The first time VS Code opens**, it may ask you to sign in or offer GitHub Copilot (an AI
+   assistant). You don't need either for this course: close the Chat panel and continue without
+   signing in. We recommend not using Copilot during the course so you can focus on learning the code
+   yourself.
+
+   *Optional tip:* to hide the AI features completely, open Settings (**Ctrl+,** on Windows/Linux,
+   **Cmd+,** on macOS), search for **disable AI features**, and tick it.
+2. **Install the Python extension** (by Microsoft). Open the **Extensions** view (**Ctrl+Shift+X** on
+   Windows and Linux, **Cmd+Shift+X** on macOS), search for **Python** and install it.
+3. **Install the Jupyter extension** (by Microsoft). **This is required:** without it, VS Code can't
+   open notebooks or let you choose the course environment.
+4. **Open the course folder:** **File → Open Folder**, then choose your course folder (`C:\bda` or
+   `~/bda`).
+5. **Select the `bda` environment as the Python interpreter.** Press **Ctrl+Shift+P** (**Cmd+Shift+P**
+   on macOS), type **Python: Select Interpreter**, and choose the one with `bda` in its name.
+6. **Select the notebook kernel.** Open a notebook, click **Select Kernel** (top right) → **Jupyter
+   Kernels** → **Python (bda)**. Alternative: **Python Environments → bda**.
+
+**If `bda` doesn't appear:** check the Jupyter extension is installed, check you ran the
+`ipykernel install` command from [Step 4](#step-4), then press **Ctrl+Shift+P** (**Cmd+Shift+P**) →
+**Developer: Reload Window**.
 
 ## Step 7: Test your setup {#step-7}
 
