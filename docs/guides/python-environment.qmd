@@ -22,12 +22,12 @@ downloads are large. It takes **about 30–45 minutes**.
 - **The course packages**: pandas, scikit-learn, requests, BeautifulSoup and the others the notebooks use
 
 A single command in [Step 4](#step-4) installs everything except VS Code, which you install in
-[Step 5](#step-5). You don't need to install Java or PySpark separately.
+[Step 6](#step-6). You don't need to install Java or PySpark separately.
 
 ::: {.callout-tip}
 ## You're done when the check notebook shows all ✅
 Setup isn't finished when the installation ends: it's finished when the check-setup notebook in
-[Step 6](#step-6) shows ✅ for every check.
+[Step 7](#step-7) shows ✅ for every check.
 :::
 
 ## Choose your path
@@ -312,7 +312,8 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
 to `(bda)`. If you installed Anaconda rather than Miniforge, use `anaconda3` instead of `miniforge3`
 in the paths above.
 
-Then skip Step 4 and **continue at [Step 5: Install VS Code](#step-5)**.
+Then skip Step 4 and **continue at [Step 5](#windows-spark)** on Windows, or at
+**[Step 6: Install VS Code](#step-6)** on macOS and Linux.
 
 ## Step 3: Get the course files {#step-3}
 
@@ -402,7 +403,99 @@ This makes the course environment show up as **Python (bda)** in VS Code and Jup
 Need another package later? With the environment active, run
 `conda install -c conda-forge <package>`, or `pip install <package>` if it isn't on conda-forge.
 
-## Step 5: Install VS Code {#step-5}
+## Step 5: Windows only: set up Spark for Windows {#windows-spark}
+
+[]{#step-5}
+
+Spark on Windows needs two small helper files (`winutils.exe` and `hadoop.dll`) and a few settings so
+that VS Code, JupyterLab and the terminal all find Java and Spark. You do this once, and it doesn't
+need admin rights. **macOS and Linux users skip this step.**
+
+**Plug in the course USB drive first** if you have it: the commands copy the two files from it
+automatically.
+
+Close VS Code and JupyterLab. Open **PowerShell** (Start menu → type *PowerShell*), paste the whole
+block below, and press Enter.
+
+```powershell
+& {
+# ============================================================
+# Where things are
+# ============================================================
+$envDir = "$env:USERPROFILE\miniforge3\envs\bda"
+$course = "C:\bda"
+if (-not (Test-Path "$envDir\python.exe")) {
+    Write-Host "Course environment not found at $envDir. Finish Step 4 first." -ForegroundColor Red
+    return
+}
+
+# ============================================================
+# Hadoop helper files: C:\hadoop\bin\winutils.exe and hadoop.dll
+# ============================================================
+New-Item -ItemType Directory -Force C:\hadoop\bin | Out-Null
+$have = (Test-Path C:\hadoop\bin\winutils.exe) -and (Test-Path C:\hadoop\bin\hadoop.dll)
+
+if (-not $have) {
+    # Look on the USB drive (any drive letter) and in the course folder
+    $sources = @()
+    foreach ($d in (Get-PSDrive -PSProvider FileSystem).Root) {
+        $sources += "${d}installers", "${d}installers\hadoop\bin"
+    }
+    $sources += "$course\tools\hadoop\bin"
+
+    foreach ($src in $sources) {
+        if ((Test-Path "$src\winutils.exe") -and (Test-Path "$src\hadoop.dll")) {
+            Copy-Item "$src\winutils.exe", "$src\hadoop.dll" C:\hadoop\bin -Force
+            Write-Host "Copied Hadoop files from $src"
+            $have = $true
+            break
+        }
+    }
+}
+
+if (-not $have) {
+    # Last resort: download them
+    $base = "https://raw.githubusercontent.com/kontext-tech/winutils/master/hadoop-3.4.0-win10-x64/bin"
+    curl.exe -L -o C:\hadoop\bin\winutils.exe "$base/winutils.exe"
+    curl.exe -L -o C:\hadoop\bin\hadoop.dll   "$base/hadoop.dll"
+}
+Unblock-File C:\hadoop\bin\*
+
+# ============================================================
+# Save the settings permanently for this user (no admin needed)
+# ============================================================
+[Environment]::SetEnvironmentVariable("JAVA_HOME",  "$envDir\Library\lib\jvm", "User")
+[Environment]::SetEnvironmentVariable("SPARK_HOME", "$envDir\Lib\site-packages\pyspark", "User")
+[Environment]::SetEnvironmentVariable("HADOOP_HOME", "C:\hadoop", "User")
+[Environment]::SetEnvironmentVariable("PYSPARK_PYTHON", "$envDir\python.exe", "User")
+[Environment]::SetEnvironmentVariable("PYSPARK_DRIVER_PYTHON", "$envDir\python.exe", "User")
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($userPath -notlike "*C:\hadoop\bin*") {
+    [Environment]::SetEnvironmentVariable("Path", "$userPath;C:\hadoop\bin", "User")
+}
+
+# ============================================================
+# Check
+# ============================================================
+Get-ChildItem C:\hadoop\bin | Select-Object Name, Length
+Write-Host "Done. Close and reopen PowerShell, Miniforge Prompt, VS Code and JupyterLab." -ForegroundColor Green
+}
+```
+
+You should see `hadoop.dll` and `winutils.exe` listed and a green **Done**. The settings only apply to
+programs opened *after* this step, so close and reopen everything.
+
+::: {.callout-note collapse="true"}
+## If something goes wrong
+- **"Course environment not found":** finish Step 4 first. If you use Anaconda instead of Miniforge,
+  change `miniforge3` to `anaconda3` in the `$envDir` line near the top.
+- **Antivirus blocks the files:** copy `winutils.exe` and `hadoop.dll` by hand from the USB drive's
+  `installers` folder into `C:\hadoop\bin`, then run the block again.
+- **Spark later fails with `UnsatisfiedLinkError … NativeIO$Windows.access0`:** install the Microsoft
+  Visual C++ Redistributable (x64), restart, and try again.
+:::
+
+## Step 6: Install VS Code {#step-6}
 
 **Visual Studio Code** (VS Code) is a free editor from Microsoft. We use it to open and run the
 course notebooks.
@@ -430,14 +523,14 @@ USB drive. Copy the one for your computer and run it as described below.
 If `bda` doesn't appear in the list, close and reopen VS Code after creating the environment
 (Step 4).
 
-## Step 6: Test your setup {#step-6}
+## Step 7: Test your setup {#step-7}
 
 **Setup isn't finished until this step shows all ✅.** Most problems show up here, not during
 installation, so don't skip it.
 
-### 6a. Run the check-setup notebook in VS Code (recommended) {#test-your-installation}
+### 7a. Run the check-setup notebook in VS Code (recommended) {#test-your-installation}
 
-1. In VS Code, with the course folder open (Step 5), open **`notebooks`** → **`00-intro-to-python`** →
+1. In VS Code, with the course folder open (Step 6), open **`notebooks`** → **`00-intro-to-python`** →
    **`00-check-setup.ipynb`** in the Explorer on the left
    ([view it on this site](../../notebooks/00-intro-to-python/00-check-setup.ipynb)).
 2. Check that the kernel name in the top right shows **`bda`**. If not, click it and choose
@@ -453,7 +546,7 @@ one-line fix.
 **The Spark UI:** the notebook ends with a short "See Spark in action" cell. While it runs, open
 <http://localhost:4040> to see the Spark UI; we use it in class.
 
-### 6b. Or run it in JupyterLab
+### 7b. Or run it in JupyterLab
 
 1. In your terminal, with `(bda)` showing and inside the course folder, start JupyterLab:
 
@@ -467,7 +560,7 @@ one-line fix.
 3. Check that the kernel name in the top right says **Python 3 (ipykernel)**.
 4. Choose **Run → Run All Cells**.
 
-## Step 7: Get the datasets {#step-7}
+## Step 8: Get the datasets {#step-8}
 
 The datasets are too large for the repository, and the notebooks expect them in the `data/raw/`
 folder of your course folder. The [Course datasets](datasets.qmd) page says where to get each one,
