@@ -16,18 +16,18 @@ downloads are large. It takes **about 30–45 minutes**.
 
 - **Python**, the programming language used throughout the course
 - **Jupyter**, which runs the course notebooks
-- **VS Code**, the editor where you open and run the notebooks
+- **VS Code**, the code editor (optional for running notebooks; we use the browser)
 - **Java 17**, which Spark needs to run
 - **PySpark**, Apache Spark for Python
 - **The course packages**: pandas, scikit-learn, requests, BeautifulSoup and the others the notebooks use
 
 A single command in [Step 4](#step-4) installs everything except VS Code, which you install in
-[Step 5](#step-5). You don't need to install Java or PySpark separately.
+[Step 6](#step-6). You don't need to install Java or PySpark separately.
 
 ::: {.callout-tip}
 ## You're done when the check notebook shows all ✅
 Setup isn't finished when the installation ends: it's finished when the check-setup notebook in
-[Step 6](#step-6) shows ✅ for every check.
+[Step 7](#step-7) shows ✅ for every check.
 :::
 
 ## Choose your path
@@ -42,7 +42,7 @@ You've never installed Python, or you're not sure. Follow every step, starting w
 
 ::: {.nb-card}
 ### Already have Anaconda or Miniforge
-You already use conda. Check it works in Step 2, then continue from Step 3.
+Already have Miniforge? Continue from Step 3. If you have Anaconda, install Miniforge too (Step 2).
 
 [Go to Step 2](#step-2){.btn .btn-sm .btn-primary}
 :::
@@ -69,7 +69,7 @@ For example, a locked-down work laptop. Run the notebooks in your browser with G
 Everything in this course works on normal Windows. If you're comfortable with Linux, you can instead
 use [WSL2](https://learn.microsoft.com/windows/wsl/install) (Ubuntu inside Windows, needs admin
 rights to install), where Spark runs a little more smoothly and writing files from Spark needs no
-[extra step](#windows-winutils). If you do, follow the **Linux** instructions below
+[extra step](#windows-spark). If you do, follow the **Linux** instructions below
 inside your Ubuntu terminal.
 :::
 
@@ -123,17 +123,19 @@ distributions.
 **conda** installs Python and packages and keeps each project's packages in a separate
 *environment*.
 
-**First, check whether you already have it.** Open Anaconda Prompt or Miniforge Prompt
-(Windows) or Terminal (macOS/Linux) and run:
+**We recommend installing Miniforge even if you already have Anaconda.** It uses only the free
+conda-forge channel, avoids the very slow "Solving environment" problem, and the rest of this guide
+assumes its folder (`miniforge3`).
 
-```bash
-conda --version
-```
+Install **[Miniforge](https://conda-forge.org/download/)**, a small, free conda installer, as shown
+below.
 
-- **It prints a version number** (for example `conda 25.x`): you already have conda, from
-  Anaconda or Miniforge. **Skip to [Step 3](#step-3).** You don't need to install anything else.
-- **It says "not found" or "not recognized":** install
-  **[Miniforge](https://conda-forge.org/download/)**, a small, free conda installer, as shown below.
+::: {.callout-note collapse="true"}
+## Already have Anaconda?
+- **Windows:** both can be installed; use **Miniforge Prompt** (not Anaconda Prompt) for the course.
+- **macOS/Linux:** answer **yes** to "initialize conda"; Miniforge then becomes the default conda in
+  new terminals.
+:::
 
 ::: {.callout-tip collapse="true"}
 ## Slow internet? Use the USB drive
@@ -201,6 +203,12 @@ If your internet connection is slow, install the course environment from the USB
 downloading it. The drive's `installers/` folder has a ready-made copy of the environment for each
 operating system (`bda-env-<os>`).
 
+**No USB drive? Download your pack:**
+[Windows](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-windows-x64.zip) ·
+[macOS (Apple silicon)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-macos-arm64.tar.gz) ·
+[macOS (Intel)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-macos-intel.tar.gz) ·
+[Linux](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-linux-x64.tar.gz).
+
 ::: {.callout-important}
 ## This replaces `conda env create`
 Installing from the USB drive replaces Step 4 (`conda env create -f environment.yml`). Do one or the
@@ -233,6 +241,15 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
    conda-unpack
    ```
 
+5. Register the environment as a kernel:
+
+   ```bash
+   conda activate bda
+   python -m ipykernel install --user --name bda --display-name "Python (bda)"
+   ```
+
+   This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
+
 ## macOS
 1. Check which Mac you have: **Apple menu → About This Mac**. If **Chip** says *Apple M…*, use
    `bda-env-macos-arm64.tar.gz`; if **Processor** says *Intel*, use `bda-env-macos-intel.tar.gz`.
@@ -256,6 +273,15 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
    conda-unpack
    ```
 
+5. Register the environment as a kernel:
+
+   ```bash
+   conda activate bda
+   python -m ipykernel install --user --name bda --display-name "Python (bda)" --env JAVA_HOME "$CONDA_PREFIX/lib/jvm"
+   ```
+
+   This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
+
 ## Linux
 1. Copy `bda-env-linux-x64.tar.gz` from the USB drive's `installers/` folder to your **Downloads**
    folder.
@@ -277,13 +303,23 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
    conda activate bda
    conda-unpack
    ```
+
+5. Register the environment as a kernel:
+
+   ```bash
+   conda activate bda
+   python -m ipykernel install --user --name bda --display-name "Python (bda)" --env JAVA_HOME "$CONDA_PREFIX/lib/jvm"
+   ```
+
+   This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
 :::
 
 `conda-unpack` takes a minute and prints nothing when it succeeds. The start of your prompt changes
 to `(bda)`. If you installed Anaconda rather than Miniforge, use `anaconda3` instead of `miniforge3`
 in the paths above.
 
-Then skip Step 4 and **continue at [Step 5: Install VS Code](#step-5)**.
+Then skip Step 4 and **continue at [Step 5](#windows-spark)** on Windows, or at
+**[Step 6: Install VS Code](#step-6)** on macOS and Linux.
 
 ## Step 3: Get the course files {#step-3}
 
@@ -348,8 +384,6 @@ your connection.
 
 Installed the environment [from the USB drive](#usb-install)? Skip this step.
 
-::: {.panel-tabset}
-## Terminal
 In your terminal, inside the course folder (Step 3), run:
 
 ```bash
@@ -363,26 +397,125 @@ Then activate it:
 conda activate bda
 ```
 
-The start of your prompt changes from `(base)` to `(bda)`.
+The start of your prompt changes from `(base)` to `(bda)`. Then register the environment as a kernel:
 
-## Anaconda Navigator
-If you use Anaconda and prefer clicking:
+Windows:
 
-1. Open **Anaconda Navigator** and go to **Environments** (left menu).
-2. Click **Import** (bottom of the environment list).
-3. Under **Local drive**, select the `environment.yml` file in your course folder.
-4. Name the environment **`bda`** and click **Import**. Wait until it finishes.
-5. To start JupyterLab later, go to **Home**, choose **bda** in the "on" drop-down at the top, and
-   click **Launch** under JupyterLab.
-:::
+```bash
+conda activate bda
+python -m ipykernel install --user --name bda --display-name "Python (bda)"
+```
+
+macOS / Linux:
+
+```bash
+conda activate bda
+python -m ipykernel install --user --name bda --display-name "Python (bda)" --env JAVA_HOME "$CONDA_PREFIX/lib/jvm"
+```
+
+This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
 
 Need another package later? With the environment active, run
 `conda install -c conda-forge <package>`, or `pip install <package>` if it isn't on conda-forge.
 
-## Step 5: Install VS Code {#step-5}
+## Step 5: Windows only: set up Spark for Windows {#windows-spark}
 
-**Visual Studio Code** (VS Code) is a free editor from Microsoft. We use it to open and run the
-course notebooks.
+[]{#step-5}
+[]{#windows-winutils}
+
+Spark on Windows needs two small helper files (`winutils.exe` and `hadoop.dll`) and a few settings so
+that VS Code, JupyterLab and the terminal all find Java and Spark. You do this once, and it doesn't
+need admin rights. **macOS and Linux users skip this step.**
+
+**Plug in the course USB drive first** if you have it: the commands copy the two files from it
+automatically.
+
+Close VS Code and JupyterLab. Open **PowerShell** (Start menu → type *PowerShell*), paste the whole
+block below, and press Enter.
+
+```powershell
+& {
+# ============================================================
+# Where things are
+# ============================================================
+$envDir = "$env:USERPROFILE\miniforge3\envs\bda"
+$course = "C:\bda"
+if (-not (Test-Path "$envDir\python.exe")) {
+    Write-Host "Course environment not found at $envDir. Finish Step 4 first." -ForegroundColor Red
+    return
+}
+
+# ============================================================
+# Hadoop helper files: C:\hadoop\bin\winutils.exe and hadoop.dll
+# ============================================================
+New-Item -ItemType Directory -Force C:\hadoop\bin | Out-Null
+$have = (Test-Path C:\hadoop\bin\winutils.exe) -and (Test-Path C:\hadoop\bin\hadoop.dll)
+
+if (-not $have) {
+    # Look on the USB drive (any drive letter) and in the course folder
+    $sources = @()
+    foreach ($d in (Get-PSDrive -PSProvider FileSystem).Root) {
+        $sources += "${d}installers", "${d}installers\hadoop\bin"
+    }
+    $sources += "$course\tools\hadoop\bin"
+
+    foreach ($src in $sources) {
+        if ((Test-Path "$src\winutils.exe") -and (Test-Path "$src\hadoop.dll")) {
+            Copy-Item "$src\winutils.exe", "$src\hadoop.dll" C:\hadoop\bin -Force
+            Write-Host "Copied Hadoop files from $src"
+            $have = $true
+            break
+        }
+    }
+}
+
+if (-not $have) {
+    # Last resort: download them
+    $base = "https://raw.githubusercontent.com/kontext-tech/winutils/master/hadoop-3.4.0-win10-x64/bin"
+    curl.exe -L -o C:\hadoop\bin\winutils.exe "$base/winutils.exe"
+    curl.exe -L -o C:\hadoop\bin\hadoop.dll   "$base/hadoop.dll"
+}
+Unblock-File C:\hadoop\bin\*
+
+# ============================================================
+# Save the settings permanently for this user (no admin needed)
+# ============================================================
+[Environment]::SetEnvironmentVariable("JAVA_HOME",  "$envDir\Library\lib\jvm", "User")
+[Environment]::SetEnvironmentVariable("SPARK_HOME", "$envDir\Lib\site-packages\pyspark", "User")
+[Environment]::SetEnvironmentVariable("HADOOP_HOME", "C:\hadoop", "User")
+[Environment]::SetEnvironmentVariable("PYSPARK_PYTHON", "$envDir\python.exe", "User")
+[Environment]::SetEnvironmentVariable("PYSPARK_DRIVER_PYTHON", "$envDir\python.exe", "User")
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($userPath -notlike "*C:\hadoop\bin*") {
+    [Environment]::SetEnvironmentVariable("Path", "$userPath;C:\hadoop\bin", "User")
+}
+
+# ============================================================
+# Check
+# ============================================================
+Get-ChildItem C:\hadoop\bin | Select-Object Name, Length
+Write-Host "Done. Close and reopen PowerShell, Miniforge Prompt, VS Code and JupyterLab." -ForegroundColor Green
+}
+```
+
+You should see `hadoop.dll` and `winutils.exe` listed and a green **Done**. The settings only apply to
+programs opened *after* this step, so close and reopen everything.
+
+::: {.callout-note collapse="true"}
+## If something goes wrong
+- **"Course environment not found":** finish Step 4 first. If you use Anaconda instead of Miniforge,
+  change `miniforge3` to `anaconda3` in the `$envDir` line near the top.
+- **Antivirus blocks the files:** copy `winutils.exe` and `hadoop.dll` by hand from the USB drive's
+  `installers` folder into `C:\hadoop\bin`, then run the block again.
+- **Spark later fails with `UnsatisfiedLinkError … NativeIO$Windows.access0`:** install the Microsoft
+  Visual C++ Redistributable (x64), restart, and try again.
+:::
+
+## Step 6: Install VS Code {#step-6}
+
+**Visual Studio Code** (VS Code) is a free editor from Microsoft. It is the course's code
+editor. **Running notebooks in VS Code is optional:** if a notebook fails in VS Code but works in the
+browser ([Step 7a](#test-your-installation)), use the browser.
 
 ::: {.callout-tip collapse="true"}
 ## Slow internet? Use the USB drive
@@ -394,32 +527,65 @@ USB drive. Copy the one for your computer and run it as described below.
    - **Windows:** choose the **User Installer**; it doesn't need admin rights. Accept the defaults.
    - **macOS:** open the downloaded file and drag **Visual Studio Code** into **Applications**.
    - **Linux:** install the `.deb` or `.rpm` package for your distribution.
-2. **Install the Python and Jupyter extensions.** In VS Code, open the **Extensions** view
-   (**Ctrl+Shift+X** on Windows and Linux, **Cmd+Shift+X** on macOS), search for **Python** and
-   install it, then search for **Jupyter** and install it. Both are published by **Microsoft**.
-3. **Open the course folder:** **File → Open Folder**, then choose your course folder (`C:\bda` or
+
+   **The first time VS Code opens**, it may ask you to sign in or offer GitHub Copilot (an AI
+   assistant). You don't need either for this course: close the Chat panel and continue without
+   signing in. We recommend not using Copilot during the course so you can focus on learning the code
+   yourself.
+
+   *Optional tip:* to hide the AI features completely, open Settings (**Ctrl+,** on Windows/Linux,
+   **Cmd+,** on macOS), search for **disable AI features**, and tick it.
+2. **Install the Python extension** (by Microsoft). Open the **Extensions** view (**Ctrl+Shift+X** on
+   Windows and Linux, **Cmd+Shift+X** on macOS), search for **Python** and install it.
+3. **Install the Jupyter extension** (by Microsoft). **This is required:** without it, VS Code can't
+   open notebooks or let you choose the course environment.
+4. **Open the course folder:** **File → Open Folder**, then choose your course folder (`C:\bda` or
    `~/bda`).
-4. **Select the `bda` environment as the Python interpreter.** Press **Ctrl+Shift+P** (**Cmd+Shift+P**
+5. **Select the `bda` environment as the Python interpreter.** Press **Ctrl+Shift+P** (**Cmd+Shift+P**
    on macOS), type **Python: Select Interpreter**, and choose the one with `bda` in its name.
-5. **Select `bda` as the notebook kernel.** When you open a notebook, click **Select Kernel** in the
-   top right, choose **Python Environments**, then `bda`. VS Code remembers this for the folder.
+6. **Select the notebook kernel.** Open a notebook, click **Select Kernel** (top right) → **Jupyter
+   Kernels** → **Python (bda)**. Alternative: **Python Environments → bda**.
 
-If `bda` doesn't appear in the list, close and reopen VS Code after creating the environment
-(Step 4).
+**If `bda` doesn't appear:** check the Jupyter extension is installed, check you ran the
+`ipykernel install` command from [Step 4](#step-4), then press **Ctrl+Shift+P** (**Cmd+Shift+P**) →
+**Developer: Reload Window**.
 
-## Step 6: Test your setup {#step-6}
+## Step 7: Test your setup {#step-7}
 
 **Setup isn't finished until this step shows all ✅.** Most problems show up here, not during
 installation, so don't skip it.
 
-### 6a. Run the check-setup notebook in VS Code (recommended) {#test-your-installation}
+### 7a. Run the check notebook in your browser (recommended) {#test-your-installation}
 
-1. In VS Code, with the course folder open (Step 5), open **`notebooks`** → **`00-intro-to-python`** →
-   **`00-check-setup.ipynb`** in the Explorer on the left
+1. Open **Miniforge Prompt** (Windows) or **Terminal** (macOS/Linux).
+2. Activate the environment, go to the course folder and start JupyterLab.
+
+   Windows:
+
+   ```bash
+   conda activate bda
+   cd C:\bda
+   jupyter lab
+   ```
+
+   macOS / Linux:
+
+   ```bash
+   conda activate bda
+   cd ~/bda
+   jupyter lab
+   ```
+
+3. A browser tab opens. **Keep the terminal window open while you work; closing it stops Jupyter.**
+4. In the file list on the left, open **`notebooks`** → **`00-intro-to-python`** →
+   **`00-check-setup.ipynb`**
    ([view it on this site](../../notebooks/00-intro-to-python/00-check-setup.ipynb)).
-2. Check that the kernel name in the top right shows **`bda`**. If not, click it and choose
-   **Python Environments → bda**.
-3. Click **Run All** at the top of the notebook. Running everything takes a minute or two.
+5. Choose **Run → Run All Cells**. Every line should show ✅.
+
+`jupyter notebook` also works if you prefer the classic interface.
+
+We recommend the browser for this check: it always uses the fully activated course environment, so
+Java and Spark are found, and there are no AI assistants to distract you.
 
 Every check prints ✅ or ❌, and the last cell tells you whether you're ready. Each ❌ comes with a
 one-line fix.
@@ -430,21 +596,15 @@ one-line fix.
 **The Spark UI:** the notebook ends with a short "See Spark in action" cell. While it runs, open
 <http://localhost:4040> to see the Spark UI; we use it in class.
 
-### 6b. Or run it in JupyterLab
+### 7b. Or run it in VS Code (optional)
 
-1. In your terminal, with `(bda)` showing and inside the course folder, start JupyterLab:
+1. In VS Code, with the course folder open (Step 6), open **`notebooks`** → **`00-intro-to-python`** →
+   **`00-check-setup.ipynb`** in the Explorer on the left.
+2. Check that the kernel name in the top right shows **`bda`**. If not, click it and choose
+   **Jupyter Kernels → Python (bda)**.
+3. Click **Run All** at the top of the notebook. Running everything takes a minute or two.
 
-   ```bash
-   jupyter lab
-   ```
-
-   A browser tab opens. Keep the terminal open while you work; closing it stops Jupyter.
-2. In the file list on the left, open **`notebooks`** → **`00-intro-to-python`** →
-   **`00-check-setup.ipynb`**.
-3. Check that the kernel name in the top right says **Python 3 (ipykernel)**.
-4. Choose **Run → Run All Cells**.
-
-## Step 7: Get the datasets {#step-7}
+## Step 8: Get the datasets {#step-8}
 
 The datasets are too large for the repository, and the notebooks expect them in the `data/raw/`
 folder of your course folder. The [Course datasets](datasets.qmd) page says where to get each one,
@@ -454,9 +614,7 @@ how to copy them, and what each file contains.
 
 ::: {.callout-important}
 ## Every time you work on the course
-**In VS Code:** open VS Code; it reopens your course folder, with `bda` as the kernel.
-
-**With JupyterLab:** open your terminal (Miniforge Prompt or Anaconda Prompt on Windows) and run
+Open your terminal (Miniforge Prompt on Windows) and run
 these three commands. On Windows, the second one is `cd C:\bda`.
 
 ```bash
@@ -464,6 +622,8 @@ conda activate bda
 cd ~/bda
 jupyter lab
 ```
+
+**Optional, in VS Code:** open VS Code; it reopens your course folder, with `bda` as the kernel.
 :::
 
 ## Troubleshooting {#troubleshooting}
@@ -501,18 +661,15 @@ Then find your error message:
 | `JAVA_HOME is not set` / `Java gateway process exited before sending its port number` | Java missing, or `JAVA_HOME` not set | Use the course environment (`conda activate bda`, then start Jupyter), or [install Java manually](#manual-java). Open a new terminal. |
 | `UnsupportedClassVersionError` / `class file version 61.0` | Java too old (8 or 11) | Use the course environment, or install Java 17 and point `JAVA_HOME` to it. Check with `java -version`. |
 | Works in a terminal but not in a notebook | The notebook uses a different kernel/environment | In VS Code, click the kernel name (top right) and choose **Python Environments → bda**. In JupyterLab, choose the kernel from the `bda` environment, or start `jupyter lab` *after* `conda activate bda`. |
-| Windows: `HADOOP_HOME and hadoop.home.dir are unset`, `winutils.exe`, `NativeIO$Windows` | Missing Hadoop helper files | See [Windows: extra step for writing files](#windows-winutils), or use WSL2. |
+| Windows: `HADOOP_HOME and hadoop.home.dir are unset`, `winutils.exe`, `NativeIO$Windows` | Missing Hadoop helper files | Do [Step 5](#windows-spark), or use WSL2. |
+| Check notebook fails in VS Code (Java or Spark not found) but works in the browser | VS Code isn't using the activated course environment | Use the browser ([Step 7a](#test-your-installation)); in VS Code, make sure you chose **Python (bda)** and reopened VS Code after [Step 5](#windows-spark). |
+| `WinError 2` / "The specified file cannot be found" when starting Spark | Step 5 not done (or done before reopening VS Code) | Run [Step 5](#windows-spark), then close and reopen VS Code. |
+| `UnsatisfiedLinkError … NativeIO$Windows.access0` | `hadoop.dll` missing or blocked | Run [Step 5](#windows-spark) again; install the Visual C++ Redistributable (x64). |
 | `Python worker failed to connect back` (Windows) | Spark picks a different Python | Set `PYSPARK_PYTHON=python` in your environment variables, or use WSL2. |
+| PySpark warns it doesn't fully support pandas ≥ 3, or a Spark↔pandas conversion fails | The environment has pandas 3 or later | Run `conda install -n bda "pandas<3"`. |
 | `Address already in use` / Spark UI on port 4041 | Another Spark session is still running | Run `spark.stop()` in the other notebook, or restart its kernel. |
 | `OutOfMemoryError: Java heap space` | Default driver memory is too small for the data | Add `.config("spark.driver.memory", "4g")` to the `SparkSession.builder`. |
 | Paths with spaces or non-English characters fail | Spark/Hadoop path handling | Keep the course folder in a simple path, e.g. `C:\bda` or `~/bda`. |
-
-### Windows: extra step for writing files {#windows-winutils}
-
-On native Windows (not WSL2), Spark can *read* files, but *writing* them (CSV, Parquet, saved models) fails with errors mentioning `HADOOP_HOME`, `winutils.exe` or `NativeIO`. Spark needs two Hadoop helper files on Windows. Either:
-
-- **Use WSL2 instead** (recommended; it avoids this entirely), or
-- Get `winutils.exe` and `hadoop.dll` for Hadoop 3 from the course Google Drive folder, put them in `C:\hadoop\bin`, set `HADOOP_HOME=C:\hadoop`, and add `%HADOOP_HOME%\bin` to `Path`.
 
 Still stuck? Open an issue on the [course repo](https://github.com/worldbank/BDA-with-Python/issues) with your operating system, the command you ran, `java -version` output, and the full error message.
 
