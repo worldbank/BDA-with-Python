@@ -204,10 +204,10 @@ downloading it. The drive's `installers/` folder has a ready-made copy of the en
 operating system (`bda-env-<os>`).
 
 **No USB drive? Download your pack:**
-[Windows](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-windows-x64.zip) ·
-[macOS (Apple silicon)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-macos-arm64.tar.gz) ·
-[macOS (Intel)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-macos-intel.tar.gz) ·
-[Linux](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-12/bda-env-linux-x64.tar.gz).
+[Windows](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-windows-x64.zip) ·
+[macOS (Apple silicon)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-macos-arm64.tar.gz) ·
+[macOS (Intel)](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-macos-intel.tar.gz) ·
+[Linux](https://github.com/worldbank/BDA-with-Python/releases/download/env-packs-2026-11/bda-env-linux-x64.tar.gz).
 
 ::: {.callout-important}
 ## This replaces `conda env create`
