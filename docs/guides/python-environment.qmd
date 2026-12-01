@@ -16,7 +16,7 @@ downloads are large. It takes **about 30–45 minutes**.
 
 - **Python**, the programming language used throughout the course
 - **Jupyter**, which runs the course notebooks
-- **VS Code**, the editor where you open and run the notebooks
+- **VS Code**, the code editor (optional for running notebooks; we use the browser)
 - **Java 17**, which Spark needs to run
 - **PySpark**, Apache Spark for Python
 - **The course packages**: pandas, scikit-learn, requests, BeautifulSoup and the others the notebooks use
@@ -605,7 +605,7 @@ how to copy them, and what each file contains.
 
 ::: {.callout-important}
 ## Every time you work on the course
-Open your terminal (Miniforge Prompt or Anaconda Prompt on Windows) and run
+Open your terminal (Miniforge Prompt on Windows) and run
 these three commands. On Windows, the second one is `cd C:\bda`.
 
 ```bash
