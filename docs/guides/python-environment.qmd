@@ -504,8 +504,9 @@ programs opened *after* this step, so close and reopen everything.
 
 ## Step 6: Install VS Code {#step-6}
 
-**Visual Studio Code** (VS Code) is a free editor from Microsoft. We use it to open and run the
-course notebooks.
+**Visual Studio Code** (VS Code) is a free editor from Microsoft. It is the course's code
+editor. **Running notebooks in VS Code is optional:** if a notebook fails in VS Code but works in the
+browser ([Step 7a](#test-your-installation)), use the browser.
 
 ::: {.callout-tip collapse="true"}
 ## Slow internet? Use the USB drive
@@ -545,14 +546,37 @@ USB drive. Copy the one for your computer and run it as described below.
 **Setup isn't finished until this step shows all ✅.** Most problems show up here, not during
 installation, so don't skip it.
 
-### 7a. Run the check-setup notebook in VS Code (recommended) {#test-your-installation}
+### 7a. Run the check notebook in your browser (recommended) {#test-your-installation}
 
-1. In VS Code, with the course folder open (Step 6), open **`notebooks`** → **`00-intro-to-python`** →
-   **`00-check-setup.ipynb`** in the Explorer on the left
+1. Open **Miniforge Prompt** (Windows) or **Terminal** (macOS/Linux).
+2. Activate the environment, go to the course folder and start JupyterLab.
+
+   Windows:
+
+   ```bash
+   conda activate bda
+   cd C:\bda
+   jupyter lab
+   ```
+
+   macOS / Linux:
+
+   ```bash
+   conda activate bda
+   cd ~/bda
+   jupyter lab
+   ```
+
+3. A browser tab opens. **Keep the terminal window open while you work; closing it stops Jupyter.**
+4. In the file list on the left, open **`notebooks`** → **`00-intro-to-python`** →
+   **`00-check-setup.ipynb`**
    ([view it on this site](../../notebooks/00-intro-to-python/00-check-setup.ipynb)).
-2. Check that the kernel name in the top right shows **`bda`**. If not, click it and choose
-   **Python Environments → bda**.
-3. Click **Run All** at the top of the notebook. Running everything takes a minute or two.
+5. Choose **Run → Run All Cells**. Every line should show ✅.
+
+`jupyter notebook` also works if you prefer the classic interface.
+
+We recommend the browser for this check: it always uses the fully activated course environment, so
+Java and Spark are found, and there are no AI assistants to distract you.
 
 Every check prints ✅ or ❌, and the last cell tells you whether you're ready. Each ❌ comes with a
 one-line fix.
@@ -563,19 +587,13 @@ one-line fix.
 **The Spark UI:** the notebook ends with a short "See Spark in action" cell. While it runs, open
 <http://localhost:4040> to see the Spark UI; we use it in class.
 
-### 7b. Or run it in JupyterLab
+### 7b. Or run it in VS Code (optional)
 
-1. In your terminal, with `(bda)` showing and inside the course folder, start JupyterLab:
-
-   ```bash
-   jupyter lab
-   ```
-
-   A browser tab opens. Keep the terminal open while you work; closing it stops Jupyter.
-2. In the file list on the left, open **`notebooks`** → **`00-intro-to-python`** →
-   **`00-check-setup.ipynb`**.
-3. Check that the kernel name in the top right says **Python 3 (ipykernel)**.
-4. Choose **Run → Run All Cells**.
+1. In VS Code, with the course folder open (Step 6), open **`notebooks`** → **`00-intro-to-python`** →
+   **`00-check-setup.ipynb`** in the Explorer on the left.
+2. Check that the kernel name in the top right shows **`bda`**. If not, click it and choose
+   **Jupyter Kernels → Python (bda)**.
+3. Click **Run All** at the top of the notebook. Running everything takes a minute or two.
 
 ## Step 8: Get the datasets {#step-8}
 
@@ -587,9 +605,7 @@ how to copy them, and what each file contains.
 
 ::: {.callout-important}
 ## Every time you work on the course
-**In VS Code:** open VS Code; it reopens your course folder, with `bda` as the kernel.
-
-**With JupyterLab:** open your terminal (Miniforge Prompt or Anaconda Prompt on Windows) and run
+Open your terminal (Miniforge Prompt or Anaconda Prompt on Windows) and run
 these three commands. On Windows, the second one is `cd C:\bda`.
 
 ```bash
@@ -597,6 +613,8 @@ conda activate bda
 cd ~/bda
 jupyter lab
 ```
+
+**Optional, in VS Code:** open VS Code; it reopens your course folder, with `bda` as the kernel.
 :::
 
 ## Troubleshooting {#troubleshooting}
@@ -635,6 +653,7 @@ Then find your error message:
 | `UnsupportedClassVersionError` / `class file version 61.0` | Java too old (8 or 11) | Use the course environment, or install Java 17 and point `JAVA_HOME` to it. Check with `java -version`. |
 | Works in a terminal but not in a notebook | The notebook uses a different kernel/environment | In VS Code, click the kernel name (top right) and choose **Python Environments → bda**. In JupyterLab, choose the kernel from the `bda` environment, or start `jupyter lab` *after* `conda activate bda`. |
 | Windows: `HADOOP_HOME and hadoop.home.dir are unset`, `winutils.exe`, `NativeIO$Windows` | Missing Hadoop helper files | Do [Step 5](#windows-spark), or use WSL2. |
+| Check notebook fails in VS Code (Java or Spark not found) but works in the browser | VS Code isn't using the activated course environment | Use the browser ([Step 7a](#test-your-installation)); in VS Code, make sure you chose **Python (bda)** and reopened VS Code after [Step 5](#windows-spark). |
 | `WinError 2` / "The specified file cannot be found" when starting Spark | Step 5 not done (or done before reopening VS Code) | Run [Step 5](#windows-spark), then close and reopen VS Code. |
 | `UnsatisfiedLinkError … NativeIO$Windows.access0` | `hadoop.dll` missing or blocked | Run [Step 5](#windows-spark) again; install the Visual C++ Redistributable (x64). |
 | `Python worker failed to connect back` (Windows) | Spark picks a different Python | Set `PYSPARK_PYTHON=python` in your environment variables, or use WSL2. |
