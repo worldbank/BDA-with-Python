@@ -7,7 +7,7 @@ dependencies:
   - pyspark>=4.0,<5
   - jupyterlab
   - notebook
-  - pandas<3
+  - pandas
   - numpy
   - pyarrow
   - matplotlib
