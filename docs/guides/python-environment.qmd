@@ -657,6 +657,7 @@ Then find your error message:
 | `WinError 2` / "The specified file cannot be found" when starting Spark | Step 5 not done (or done before reopening VS Code) | Run [Step 5](#windows-spark), then close and reopen VS Code. |
 | `UnsatisfiedLinkError … NativeIO$Windows.access0` | `hadoop.dll` missing or blocked | Run [Step 5](#windows-spark) again; install the Visual C++ Redistributable (x64). |
 | `Python worker failed to connect back` (Windows) | Spark picks a different Python | Set `PYSPARK_PYTHON=python` in your environment variables, or use WSL2. |
+| PySpark warns it doesn't fully support pandas ≥ 3, or a Spark↔pandas conversion fails | The environment has pandas 3 or later | Run `conda install -n bda "pandas<3"`. |
 | `Address already in use` / Spark UI on port 4041 | Another Spark session is still running | Run `spark.stop()` in the other notebook, or restart its kernel. |
 | `OutOfMemoryError: Java heap space` | Default driver memory is too small for the data | Add `.config("spark.driver.memory", "4g")` to the `SparkSession.builder`. |
 | Paths with spaces or non-English characters fail | Spark/Hadoop path handling | Keep the course folder in a simple path, e.g. `C:\bda` or `~/bda`. |
