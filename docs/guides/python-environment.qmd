@@ -235,6 +235,15 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
    conda-unpack
    ```
 
+5. Register the environment as a kernel:
+
+   ```bash
+   conda activate bda
+   python -m ipykernel install --user --name bda --display-name "Python (bda)"
+   ```
+
+   This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
+
 ## macOS
 1. Check which Mac you have: **Apple menu → About This Mac**. If **Chip** says *Apple M…*, use
    `bda-env-macos-arm64.tar.gz`; if **Processor** says *Intel*, use `bda-env-macos-intel.tar.gz`.
@@ -258,6 +267,15 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
    conda-unpack
    ```
 
+5. Register the environment as a kernel:
+
+   ```bash
+   conda activate bda
+   python -m ipykernel install --user --name bda --display-name "Python (bda)"
+   ```
+
+   This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
+
 ## Linux
 1. Copy `bda-env-linux-x64.tar.gz` from the USB drive's `installers/` folder to your **Downloads**
    folder.
@@ -279,6 +297,15 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
    conda activate bda
    conda-unpack
    ```
+
+5. Register the environment as a kernel:
+
+   ```bash
+   conda activate bda
+   python -m ipykernel install --user --name bda --display-name "Python (bda)"
+   ```
+
+   This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
 :::
 
 `conda-unpack` takes a minute and prints nothing when it succeeds. The start of your prompt changes
@@ -350,8 +377,6 @@ your connection.
 
 Installed the environment [from the USB drive](#usb-install)? Skip this step.
 
-::: {.panel-tabset}
-## Terminal
 In your terminal, inside the course folder (Step 3), run:
 
 ```bash
@@ -365,18 +390,14 @@ Then activate it:
 conda activate bda
 ```
 
-The start of your prompt changes from `(base)` to `(bda)`.
+The start of your prompt changes from `(base)` to `(bda)`. Then register the environment as a kernel:
 
-## Anaconda Navigator
-If you use Anaconda and prefer clicking:
+```bash
+conda activate bda
+python -m ipykernel install --user --name bda --display-name "Python (bda)"
+```
 
-1. Open **Anaconda Navigator** and go to **Environments** (left menu).
-2. Click **Import** (bottom of the environment list).
-3. Under **Local drive**, select the `environment.yml` file in your course folder.
-4. Name the environment **`bda`** and click **Import**. Wait until it finishes.
-5. To start JupyterLab later, go to **Home**, choose **bda** in the "on" drop-down at the top, and
-   click **Launch** under JupyterLab.
-:::
+This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
 
 Need another package later? With the environment active, run
 `conda install -c conda-forge <package>`, or `pip install <package>` if it isn't on conda-forge.
