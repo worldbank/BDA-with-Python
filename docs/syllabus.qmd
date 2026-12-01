@@ -27,6 +27,8 @@ French slides / Diapositives en français: [Translated versions](https://worldba
 | 6 | [Spark DataFrames and Pipelines](modules/06-spark-structured-apis.qmd) | [Slides](https://docs.google.com/presentation/d/1MOybfSeofcYoVW82oFiywLs1nulV_vPm/edit?usp=sharing) | 3 |
 | 7 | [Machine Learning with Spark](modules/07-ml-with-spark.qmd) | [Slides](https://docs.google.com/presentation/d/1NatQPcIn6MwhScUIrlOEfsG9UtfTnUlw/edit?usp=sharing) | 1 |
 
+**Course project:** see the [project page](project/index.qmd).
+
 ## Prerequisites
 
 - **Data analysis experience** in any tool (SPSS, Stata, R, Excel or Python): you know how to

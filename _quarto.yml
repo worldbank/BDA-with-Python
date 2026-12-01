@@ -47,6 +47,8 @@ website:
         href: index.qmd
       - text: Syllabus
         href: docs/syllabus.qmd
+      - text: Course project
+        href: docs/project/index.qmd
       - text: Modules
         menu:
           - text: "0 · Python Foundations for Data Work"
