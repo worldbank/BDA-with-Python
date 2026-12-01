@@ -277,7 +277,7 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
 
    ```bash
    conda activate bda
-   python -m ipykernel install --user --name bda --display-name "Python (bda)"
+   python -m ipykernel install --user --name bda --display-name "Python (bda)" --env JAVA_HOME "$CONDA_PREFIX/lib/jvm"
    ```
 
    This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
@@ -308,7 +308,7 @@ You need conda installed first ([Step 2](#step-2)). If you don't have the course
 
    ```bash
    conda activate bda
-   python -m ipykernel install --user --name bda --display-name "Python (bda)"
+   python -m ipykernel install --user --name bda --display-name "Python (bda)" --env JAVA_HOME "$CONDA_PREFIX/lib/jvm"
    ```
 
    This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
@@ -399,9 +399,18 @@ conda activate bda
 
 The start of your prompt changes from `(base)` to `(bda)`. Then register the environment as a kernel:
 
+Windows:
+
 ```bash
 conda activate bda
 python -m ipykernel install --user --name bda --display-name "Python (bda)"
+```
+
+macOS / Linux:
+
+```bash
+conda activate bda
+python -m ipykernel install --user --name bda --display-name "Python (bda)" --env JAVA_HOME "$CONDA_PREFIX/lib/jvm"
 ```
 
 This makes the course environment show up as **Python (bda)** in VS Code and JupyterLab.
