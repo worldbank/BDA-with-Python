@@ -104,3 +104,10 @@ def add_person_category(df):
     df = df.copy()
     df["category"] = df.apply(person_category, axis=1)
     return df
+
+
+def count_by_date_status(file_path):
+    """Count activities by date and STATUS in one CSV file of the activity log."""
+    df = pd.read_csv(file_path, usecols=["ACTIVITY_TIME", "STATUS"])
+    df["date"] = pd.to_datetime(df["ACTIVITY_TIME"].str[:9], format="%d-%b-%y")
+    return df.groupby(["date", "STATUS"]).size().reset_index(name="n_activities")
